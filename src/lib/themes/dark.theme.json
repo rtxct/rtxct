@@ -1,0 +1,24 @@
+{
+  "name": "$color_name",
+  "mode": "dark",
+  "colors": {
+    "background": {
+      "base": "#0A0C0A",
+      "surface": "#111511",
+      "recessed": "#000000"
+    },
+    "border": {
+      "subtle": "#1F291F"
+    },
+    "text": {
+      "primary": "#E4E8E4",
+      "secondary": "#94A194",
+      "onAccent": "#000000"
+    },
+    "accent": {
+      "primary": "#00FF41",
+      "emphasis": "#008F11",
+      "tint": "rgba(0, 255, 65, 0.10)"
+    }
+  }
+}
