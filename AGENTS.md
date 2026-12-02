@@ -69,8 +69,11 @@ Always use **`yarn`** — **never `npm`**.
     │   │   └── logo.svg                # Brand SVG logo (viewBox="0 0 385 130", stroke="currentColor")
     │   ├── components/
     │   │   ├── cursor.svelte           # Custom animated "Bibata" SVG cursor & global cursor hiding
+    │   │   ├── effect.svelte           # Global ambient particle canvas with mouse shrink-circle zone
     │   │   ├── body/
     │   │   │   └── item.svelte         # Reusable L-corner-bordered content frame (`children` snippet)
+    │   │   ├── footer/
+    │   │   │   └── footer.svelte       # Global centered copyright footer
     │   │   └── header/
     │   │       ├── navbar.svelte       # Global header navigation bar
     │   │       └── selector.svelte     # Reusable circular button + vertical dropdown selector
@@ -84,7 +87,7 @@ Always use **`yarn`** — **never `npm`**.
     │   ├── i18n.svelte.ts              # Reactive i18n state (`i18n.lang`, `i18n.t`, `i18n.locales`, `i18n.init()`)
     │   └── theme.svelte.ts             # Reactive theme state (`theme.mode`, `theme.modes`, `theme.toggle()`, `theme.init()`)
     └── routes/
-        ├── +layout.svelte              # Root layout: theme.init(), <Cursor />, <Navbar />, {@render children()}
+        ├── +layout.svelte              # Root layout: theme.init(), <Effect />, <Cursor />, <Navbar />, <Footer />, {@render children()}
         ├── +page.svelte                # Home route (`/`)
         ├── projects/
         │   └── +page.svelte            # Projects route (`/projects`)
@@ -108,8 +111,8 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 
 - `src/app.html` loads `JetBrains Mono Nerd Font` from `/fonts/JetBrainsMonoNerdFont-Regular.ttf`, binds `--font-primary`, and maps Bootstrap's global variables (`--bs-font-sans-serif`, `--bs-font-monospace`, `--bs-body-font-family`, `--bs-body-bg`, `--bs-body-color`, `--bs-border-color`, `--bs-link-color`, `--bs-link-hover-color`) to `--font-primary` and our `--color-*` theme variables.
 - `html { min-height: 100dvh; background-color: var(--color-background-base); }` ensures the root `<html>` element always spans the full viewport height even on short or empty pages (preventing `:global(*) { cursor: none !important; }` from revealing the OS cursor below short content) and holds the base background behind `body`.
-- `html body { background-color: transparent; }` overrides Bootstrap's `body` background so a live `div[data-theme-wave]` overlay (`position: fixed; inset: 0; z-index: -1; pointer-events: none;`) can animate between `html`'s background and the foreground content (`color: var(--color-text-primary); transition: color 0.3s ease;`, disabled under `prefers-reduced-motion: reduce`).
-- `src/routes/+layout.svelte` imports `bootstrap/dist/css/bootstrap.min.css` (CSS only; no Bootstrap JS so SSR stays safe and Svelte 5 `$state` controls interactivity), initializes both theme and i18n on mount (`theme.init()`, `i18n.init()`), sets the favicon, and renders `<Cursor />` and `<Navbar />` globally above `{@render children()}`.
+- `html body { background-color: transparent; }` overrides Bootstrap's `body` background so a live `div[data-theme-wave]` overlay (`position: fixed; inset: 0; z-index: -2; pointer-events: none;`) and `<Effect />` canvas (`z-index: -1`) can animate between `html`'s background and the foreground content (`color: var(--color-text-primary); transition: color 0.3s ease;`, disabled under `prefers-reduced-motion: reduce`).
+- `src/routes/+layout.svelte` imports `bootstrap/dist/css/bootstrap.min.css` (CSS only; no Bootstrap JS so SSR stays safe and Svelte 5 `$state` controls interactivity), initializes both theme and i18n on mount (`theme.init()`, `i18n.init()`), sets the favicon, renders `<Effect />` and `<Cursor />` globally, and wraps `<Navbar />`, a flex-growing `.app-content` slot for `{@render children()}`, and `<Footer />` inside a full-height flex shell (`.app-shell { min-height: 100dvh; }`).
 
 ### 4.2 Theming (`src/lib/theme.svelte.ts` & `src/lib/themes/*.theme.json`)
 
@@ -117,7 +120,7 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - `theme.init()` runs in the browser, reading `localStorage.getItem('theme')` or falling back to `window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'`.
 - `theme.modes` exposes `Object.keys(themes) as ThemeMode[]` for building selector menus.
 - Setting `theme.mode` (or calling `theme.toggle()`) cancels any active wave transition, calls `applyCssVars(themes[value].colors)`, and persists the selection to `localStorage`.
-- `theme.setMode(value, origin?)` animates theme switches **asynchronously** without blocking DOM updates, live typing (`home-typing.svelte.ts`), or the custom cursor: it preserves the previous `--color-background-base` on `<html>`, immediately scopes target `--color-*` variables onto any `[data-theme-immediate]` elements (`applyCssVars(..., el)` at `0ms`) so controls near the wave origin update in sync with the wave without waiting for the global swap, appends an `aria-hidden` `div[data-theme-wave]` (`z-index: -1`) painted with the target `background.base`, animates `clipPath` via the Web Animations API (`Element.prototype.animate`) from `origin` to the farthest viewport corner (`900ms`, `cubic-bezier(0.4, 0, 0.2, 1)`), updates all non-base foreground/surface/accent CSS variables on `:root` after `200ms` (`skipBaseBackground = true`), and commits `--color-background-base`, clears inline overrides from `[data-theme-immediate]` (`clearCssVars`), and removes the wave element on `animation.finished` (handling rapid consecutive switches via `cancelActiveTransition()` and falling back cleanly to instant `theme.mode = value` when unsupported or under `prefers-reduced-motion: reduce`).
+- `theme.setMode(value, origin?)` animates theme switches **asynchronously** without blocking DOM updates, live typing (`home-typing.svelte.ts`), or the custom cursor: it preserves the previous `--color-background-base` on `<html>`, immediately scopes target `--color-*` variables onto any `[data-theme-immediate]` elements (`applyCssVars(..., el)` at `0ms`) so controls near the wave origin update in sync with the wave without waiting for the global swap, appends an `aria-hidden` `div[data-theme-wave]` (`z-index: -2`) painted with the target `background.base`, animates `clipPath` via the Web Animations API (`Element.prototype.animate`) from `origin` to the farthest viewport corner (`900ms`, `cubic-bezier(0.4, 0, 0.2, 1)`), updates all non-base foreground/surface/accent CSS variables on `:root` after `200ms` (`skipBaseBackground = true`), and commits `--color-background-base`, clears inline overrides from `[data-theme-immediate]` (`clearCssVars`), and removes the wave element on `animation.finished` (handling rapid consecutive switches via `cancelActiveTransition()` and falling back cleanly to instant `theme.mode = value` when unsupported or under `prefers-reduced-motion: reduce`).
 - `applyCssVars()` recursively flattens JSON keys from `colors` into `--color-<group>-<kebab-case-key>` properties on `document.documentElement.style`:
 
 | CSS Variable | Dark Value (`dark.theme.json`) | Light Value (`light.theme.json`) |
@@ -182,6 +185,20 @@ Always prefer `#lib/...` when importing from `src/lib/`.
   - **Slide transition**: Uses `{#key activeIndex}` with an in-only `fly` transition (`x: direction * 24`, `240ms`, `0ms` under `prefers-reduced-motion: reduce`) to avoid double-height layout jumps.
   - **Bottom pagination dots** (`.dots`, `role="tablist"`) render 4 circular buttons keyed by `slide.id`, highlighting the active dot in `--color-accent-primary`.
   - `.skip-btn`, `.arrow-btn`, and `.dot` all include subtle hover scale-up and `:active` scale-down feedback respecting `prefers-reduced-motion`.
+
+### 4.7 Global Particle Background Effect (`src/lib/components/effect.svelte`)
+
+- Rendered globally in `src/routes/+layout.svelte` (`<Effect />`) on an `aria-hidden`, `pointer-events: none` HiDPI `<canvas class="effect-canvas">` at `z-index: -1` (layered above `div[data-theme-wave]` at `z-index: -2` and behind foreground page content and `<Cursor />`).
+- Disabled automatically when `(prefers-reduced-motion: reduce)` matches (skips initialization and hides `.effect-canvas`).
+- Renders circular dots arranged in a viewport-centered grid (`GRID_SPACING = 76px`, rebuilt on `resize`, capped `devicePixelRatio` at `2`, clamped `dt <= 0.05s`), where each dot moves gently within a small `4px`–`10px` radius around its grid point using independent per-dot sinusoidal frequencies and phases.
+- Smoothly follows the pointer (`mousemove` / `mouseleave` / `blur`) with a large responsive circle (`circleRadius` clamped between `110px` and `170px`) using an asymmetric outer halo that scales dots up to `~1.78x` right outside the shrink border and tapers smoothly back to normal size farther away, while softly shrinking dot radius down to `0.32x` and alpha down to `0.35x` near the pointer center.
+- Uses **only theme CSS variables** by observing `document.documentElement`'s `style` attribute via `MutationObserver` and reading `--color-text-secondary`, `--color-accent-emphasis`, and `--color-accent-primary` via `getComputedStyle`.
+
+### 4.8 Global Footer (`src/lib/components/footer/footer.svelte`)
+
+- Rendered globally at the bottom of `.app-shell` in `src/routes/+layout.svelte`.
+- Centers `<p class="footer-copy">` inside `<footer class="site-footer">` displaying the localized copyright statement (`© {year} {i18n.t.footer.owner}. {i18n.t.footer.rights}`) for `"rtxct"` sourced from `en_US.locale.json` and `pt_BR.locale.json`.
+- Uses `--color-text-secondary` with a `color 0.3s ease` theme transition (disabled under `prefers-reduced-motion: reduce`) and zero hardcoded strings or colors.
 
 ---
 

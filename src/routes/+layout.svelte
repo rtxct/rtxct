@@ -8,6 +8,8 @@
 	import { theme } from '#lib/theme.svelte.ts';
 
 	import Cursor from '#lib/components/cursor.svelte';
+	import Effect from '#lib/components/effect.svelte';
+	import Footer from '#lib/components/footer/footer.svelte';
 	import Navbar from '#lib/components/header/navbar.svelte';
 
 	onMount(() => {
@@ -22,6 +24,19 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
+<Effect />
 <Cursor />
-<Navbar />
-{@render children()}
+
+<div class="app-shell d-flex flex-column">
+	<Navbar />
+	<div class="app-content d-flex flex-column flex-grow-1">
+		{@render children()}
+	</div>
+	<Footer />
+</div>
+
+<style>
+	.app-shell {
+		min-height: 100dvh;
+	}
+</style>

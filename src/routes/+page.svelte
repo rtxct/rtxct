@@ -171,7 +171,7 @@
 
 <style>
 	.home-page {
-		min-height: calc(100dvh - 5.5rem);
+		flex: 1;
 	}
 
 	.home-item-wrap {
@@ -271,7 +271,7 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		padding: 0.4rem;
+		padding: 1rem;
 		color: var(--color-text-secondary);
 		flex-shrink: 0;
 		transition:

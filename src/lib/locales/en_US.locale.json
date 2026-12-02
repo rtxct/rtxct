@@ -49,5 +49,9 @@
 				"body": "Feel free to browse the Projects section to see selected builds and experiments, check Internals for a closer look under the hood, or head over to Contact if you would like to collaborate, share ideas, or talk shop."
 			}
 		]
+	},
+	"footer": {
+		"owner": "rtxct",
+		"rights": "All rights reserved."
 	}
 }
