@@ -74,83 +74,85 @@
 		stroke-linejoin="round"
 		aria-hidden="true"
 	>
-		<path d={dir === 'prev' ? 'M 15 6 L 9 12 L 15 18' : 'M 9 6 L 15 12 L 9 18'} />
+		<path
+			class="arrow-chevron-line arrow-chevron-first"
+			d={dir === 'prev' ? 'M 18 7 L 13 12 L 18 17' : 'M 6 7 L 11 12 L 6 17'}
+		/>
+		<path
+			class="arrow-chevron-line arrow-chevron-second"
+			d={dir === 'prev' ? 'M 11 7 L 6 12 L 11 17' : 'M 13 7 L 18 12 L 13 17'}
+		/>
 	</svg>
 {/snippet}
 
 <main class="home-page d-flex flex-column align-items-center justify-content-center px-3 px-md-4">
-	<section
-		class="carousel-stage d-flex flex-column align-items-center w-100"
-		aria-label={i18n.t.home.aria.section}
-	>
-		<div class="carousel-row d-flex align-items-center justify-content-center w-100 gap-2 gap-md-4">
-			<button
-				type="button"
-				class="arrow-btn border-0 bg-transparent"
-				onclick={prevSlide}
-				aria-label={i18n.t.home.aria.previous}
-			>
-				{@render arrowIcon('prev')}
-			</button>
+	<section class="carousel-stage w-100" aria-label={i18n.t.home.aria.section}>
+		<button
+			type="button"
+			class="arrow-btn arrow-prev border-0 bg-transparent"
+			onclick={prevSlide}
+			aria-label={i18n.t.home.aria.previous}
+		>
+			{@render arrowIcon('prev')}
+		</button>
 
-			<div class="home-item-wrap">
-				<Item>
-					{#key activeIndex}
-						<div
-							class="slide-shell"
-							in:fly={{ x: direction * 24, duration: getTransitionDuration() }}
-						>
-							<div class="slide-stack">
-								<div class="slide-layer slide-ghost" aria-hidden="true">
-									<h2 class="slide-title">{currentSlide.title}</h2>
-									<p class="slide-text">{currentSlide.body}</p>
-								</div>
-
-								<div class="slide-layer slide-live">
-									<h2 class="slide-title">
-										{typed.title}{#if !typed.done && typed.inTitle}<span
-												class="typing-caret"
-												aria-hidden="true"
-											></span>{/if}
-									</h2>
-									<p class="slide-text">
-										{typed.body}{#if !typed.done && !typed.inTitle}<span
-												class="typing-caret"
-												aria-hidden="true"
-											></span>{/if}
-									</p>
-								</div>
+		<div class="home-item-wrap">
+			<Item>
+				{#key activeIndex}
+					<div
+						class="slide-shell"
+						in:fly={{ x: direction * 24, duration: getTransitionDuration() }}
+					>
+						<div class="slide-stack">
+							<div class="slide-layer slide-ghost" aria-hidden="true">
+								<h2 class="slide-title">{currentSlide.title}</h2>
+								<p class="slide-text">{currentSlide.body}</p>
 							</div>
 
-							<div class="slide-footer">
-								{#if !typed.done}
-									<button
-										type="button"
-										class="skip-btn"
-										onclick={() => homeTyping.skipSlide(currentSlide.id)}
-										aria-label={i18n.t.home.aria.skip}
-									>
-										{i18n.t.home.skip}
-									</button>
-								{/if}
+							<div class="slide-layer slide-live">
+								<h2 class="slide-title">
+									{typed.title}{#if !typed.done && typed.inTitle}<span
+											class="typing-caret"
+											aria-hidden="true"
+										></span>{/if}
+								</h2>
+								<p class="slide-text">
+									{typed.body}{#if !typed.done && !typed.inTitle}<span
+											class="typing-caret"
+											aria-hidden="true"
+										></span>{/if}
+								</p>
 							</div>
 						</div>
-					{/key}
-				</Item>
-			</div>
 
-			<button
-				type="button"
-				class="arrow-btn border-0 bg-transparent"
-				onclick={nextSlide}
-				aria-label={i18n.t.home.aria.next}
-			>
-				{@render arrowIcon('next')}
-			</button>
+						<div class="slide-footer">
+							{#if !typed.done}
+								<button
+									type="button"
+									class="skip-btn"
+									onclick={() => homeTyping.skipSlide(currentSlide.id)}
+									aria-label={i18n.t.home.aria.skip}
+								>
+									{i18n.t.home.skip}
+								</button>
+							{/if}
+						</div>
+					</div>
+				{/key}
+			</Item>
 		</div>
 
+		<button
+			type="button"
+			class="arrow-btn arrow-next border-0 bg-transparent"
+			onclick={nextSlide}
+			aria-label={i18n.t.home.aria.next}
+		>
+			{@render arrowIcon('next')}
+		</button>
+
 		<div
-			class="dots d-flex align-items-center justify-content-center gap-3 mt-4 mt-md-5"
+			class="dots d-flex align-items-center justify-content-center gap-3"
 			role="tablist"
 			aria-label={i18n.t.home.aria.pagination}
 		>
@@ -172,12 +174,36 @@
 <style>
 	.home-page {
 		flex: 1;
+		overflow-x: clip;
+	}
+
+	.carousel-stage {
+		display: grid;
+		grid-template-columns: auto minmax(0, 44rem) auto;
+		grid-template-areas:
+			'prev item next'
+			'. dots .';
+		align-items: center;
+		justify-content: center;
+		column-gap: 1.5rem;
+		row-gap: 2.5rem;
+	}
+
+	.arrow-prev {
+		grid-area: prev;
 	}
 
 	.home-item-wrap {
-		flex: 1;
-		max-width: 44rem;
+		grid-area: item;
 		width: 100%;
+	}
+
+	.arrow-next {
+		grid-area: next;
+	}
+
+	.dots {
+		grid-area: dots;
 	}
 
 	.slide-stack {
@@ -288,6 +314,32 @@
 		transform: scale(0.92);
 	}
 
+	.arrow-chevron-line {
+		opacity: 0.15;
+		animation: arrow-cascade 1.6s ease-in-out infinite;
+	}
+
+	.arrow-chevron-first {
+		animation-delay: 0s;
+	}
+
+	.arrow-chevron-second {
+		animation-delay: 0.35s;
+	}
+
+	@keyframes arrow-cascade {
+		0%,
+		100% {
+			opacity: 0.15;
+		}
+		40% {
+			opacity: 1;
+		}
+		75% {
+			opacity: 0.15;
+		}
+	}
+
 	.dot {
 		width: 0.7rem;
 		height: 0.7rem;
@@ -317,9 +369,55 @@
 		background-color: var(--color-accent-primary);
 	}
 
+	@media (max-width: 991.98px) {
+		.carousel-stage {
+			column-gap: 0.75rem;
+			row-gap: 2rem;
+		}
+	}
+
+	@media (max-width: 767.98px) {
+		.home-page {
+			padding-block: 1.25rem;
+		}
+
+		.carousel-stage {
+			grid-template-columns: auto 1fr auto;
+			grid-template-areas:
+				'item item item'
+				'prev dots next';
+			max-width: 24rem;
+			column-gap: 0.5rem;
+			row-gap: 1.25rem;
+		}
+
+		.slide-stack {
+			min-height: 17rem;
+		}
+
+		.slide-title {
+			font-size: 1.05rem;
+			margin-bottom: 0.9rem;
+		}
+
+		.slide-text {
+			font-size: 0.9rem;
+			line-height: 1.7;
+		}
+
+		.arrow-btn {
+			padding: 0.75rem;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.typing-caret {
 			animation: none;
+		}
+
+		.arrow-chevron-line {
+			animation: none;
+			opacity: 1;
 		}
 
 		.slide-title,

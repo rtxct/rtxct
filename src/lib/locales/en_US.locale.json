@@ -14,7 +14,9 @@
 			"selectTheme": "Select theme",
 			"theme": "Theme",
 			"selectLocale": "Select language",
-			"language": "Language"
+			"language": "Language",
+			"openMenu": "Open navigation menu",
+			"closeMenu": "Close navigation menu"
 		}
 	},
 	"home": {

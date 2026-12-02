@@ -4,7 +4,7 @@
 		"home": "Início",
 		"projects": "Projetos",
 		"contact": "Contato",
-		"internals": "Internos",
+		"internals": "Operacional",
 		"themes": {
 			"dark": "Escuro",
 			"light": "Claro"
@@ -14,7 +14,9 @@
 			"selectTheme": "Selecionar tema",
 			"theme": "Tema",
 			"selectLocale": "Selecionar idioma",
-			"language": "Idioma"
+			"language": "Idioma",
+			"openMenu": "Abrir menu de navegação",
+			"closeMenu": "Fechar menu de navegação"
 		}
 	},
 	"home": {

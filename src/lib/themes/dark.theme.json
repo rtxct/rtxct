@@ -1,24 +1,33 @@
 {
-  "name": "$color_name",
   "mode": "dark",
   "colors": {
     "background": {
-      "base": "#0A0C0A",
-      "surface": "#111511",
-      "recessed": "#000000"
+      "recessed": "#120F0D",
+      "base": "#1A1715",
+      "surface": "#221E1B",
+      "elevated": "#2B2622",
+      "overlay": "#352F2A"
     },
     "border": {
-      "subtle": "#1F291F"
+      "faint": "#292420",
+      "subtle": "#3E3631",
+      "strong": "#574D46"
     },
     "text": {
-      "primary": "#E4E8E4",
-      "secondary": "#94A194",
-      "onAccent": "#000000"
+      "primary": "#E3D9CD",
+      "secondary": "#B8AC9E",
+      "muted": "#867B71",
+      "disabled": "#5A524B",
+      "onAccent": "#1A1715"
     },
     "accent": {
-      "primary": "#00FF41",
-      "emphasis": "#008F11",
-      "tint": "rgba(0, 255, 65, 0.10)"
+      "primary": "#D6C8B8",
+      "hover": "#E6DCD0",
+      "emphasis": "#A69684",
+      "muted": "#6E6256",
+      "tint": "rgba(214, 200, 184, 0.10)",
+      "tintStrong": "rgba(214, 200, 184, 0.18)"
     }
   }
 }
+

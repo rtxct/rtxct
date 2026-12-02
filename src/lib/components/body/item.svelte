@@ -145,9 +145,22 @@
 		width: 100%;
 	}
 
-	@media (max-width: 768px) {
+	@media (max-width: 991.98px) {
 		.body-item {
-			padding: 1.5rem 1.5rem;
+			padding: 1.75rem 2rem;
+		}
+	}
+
+	@media (max-width: 767.98px) {
+		.body-item {
+			--corner-offset: 8px;
+			padding: 1.5rem 1.35rem;
+		}
+
+		.body-item::before,
+		.body-item::after {
+			width: min(46%, 10rem);
+			height: 2.5rem;
 		}
 	}
 
