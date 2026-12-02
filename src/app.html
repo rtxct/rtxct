@@ -23,11 +23,69 @@
 
     :root {
       --font-primary: "JetBrains Mono Nerd Font", monospace;
+      --bs-font-sans-serif: var(--font-primary);
+      --bs-font-monospace: var(--font-primary);
+      --bs-body-font-family: var(--font-primary);
+      --bs-body-bg: var(--color-background-base);
+      --bs-body-color: var(--color-text-primary);
+      --bs-border-color: var(--color-border-subtle);
+      --bs-link-color: var(--color-accent-primary);
+      --bs-link-hover-color: var(--color-accent-emphasis);
+    }
+
+    html {
+      min-height: 100dvh;
     }
 
     html,
     body {
       font-family: var(--font-primary);
+      background-color: var(--color-background-base);
+      color: var(--color-text-primary);
+    }
+
+    @keyframes theme-circle-reveal {
+      from {
+        clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+      }
+      to {
+        clip-path: circle(var(--vt-end-radius, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+      }
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 2;
+      clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+      animation: theme-circle-reveal 900ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    ::view-transition-group(custom-cursor) {
+      z-index: 9999;
+      pointer-events: none;
+      animation: none;
+    }
+
+    ::view-transition-old(custom-cursor) {
+      display: none;
+    }
+
+    ::view-transition-new(custom-cursor) {
+      animation: none;
+    }
+
+    html[data-theme-transitioning],
+    html[data-theme-transitioning] * {
+      transition: none !important;
     }
   </style>
 </html>

@@ -1,0 +1,20 @@
+{
+	"abbreviation": "BR",
+	"navbar": {
+		"home": "Início",
+		"projects": "Projetos",
+		"contact": "Contato",
+		"internals": "Operacionais",
+		"themes": {
+			"dark": "Escuro",
+			"light": "Claro"
+		},
+		"aria": {
+			"mainNavigation": "Navegação principal",
+			"selectTheme": "Selecionar tema",
+			"theme": "Tema",
+			"selectLocale": "Selecionar idioma",
+			"language": "Idioma"
+		}
+	}
+}

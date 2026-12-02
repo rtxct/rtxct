@@ -1,0 +1,20 @@
+{
+	"abbreviation": "EN",
+	"navbar": {
+		"home": "Home",
+		"projects": "Projects",
+		"contact": "Contact",
+		"internals": "Internals",
+		"themes": {
+			"dark": "Dark",
+			"light": "Light"
+		},
+		"aria": {
+			"mainNavigation": "Main navigation",
+			"selectTheme": "Select theme",
+			"theme": "Theme",
+			"selectLocale": "Select language",
+			"language": "Language"
+		}
+	}
+}
