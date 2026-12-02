@@ -1,4 +1,3 @@
-import { tick } from 'svelte';
 import darkTheme from './themes/dark.theme.json';
 import lightTheme from './themes/light.theme.json';
 
@@ -14,20 +13,68 @@ export interface ThemeTransitionOrigin {
 	y: number;
 }
 
-let mode = $state<ThemeMode>('dark');
+interface ActiveThemeTransition {
+	targetMode: ThemeMode;
+	animation: Animation;
+	waveEl: HTMLDivElement;
+	colorTimer: number | undefined;
+	immediateEls: HTMLElement[];
+}
 
-function applyCssVars(colors: Record<string, object> | string, prefix = '--color') {
+let mode = $state<ThemeMode>('dark');
+let activeTransition: ActiveThemeTransition | null = null;
+
+function cancelActiveTransition() {
+	if (!activeTransition) return;
+
+	if (activeTransition.colorTimer !== undefined) {
+		window.clearTimeout(activeTransition.colorTimer);
+	}
+	for (const el of activeTransition.immediateEls) {
+		clearCssVars(themes[activeTransition.targetMode].colors, el);
+	}
+	activeTransition.animation.cancel();
+	activeTransition.waveEl.remove();
+	activeTransition = null;
+}
+
+function applyCssVars(
+	colors: Record<string, object> | string,
+	prefix = '--color',
+	skipBaseBackground = false,
+	target?: HTMLElement
+) {
 	if (typeof document === 'undefined') return;
 
-	const root = document.documentElement;
+	const root = target ?? document.documentElement;
 
+	for (const [key, value] of Object.entries(colors)) {
+		if (skipBaseBackground && prefix === '--color-background' && key === 'base') {
+			continue;
+		}
+
+		const varName = `${prefix}-${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`;
+
+		if (typeof value === 'object' && value !== null) {
+			applyCssVars(value as Record<string, object>, varName, skipBaseBackground, target);
+		} else {
+			root.style.setProperty(varName, String(value));
+		}
+	}
+}
+
+function clearCssVars(
+	colors: Record<string, object> | string,
+	target: HTMLElement,
+	prefix = '--color'
+) {
 	for (const [key, value] of Object.entries(colors)) {
 		const varName = `${prefix}-${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`;
 
 		if (typeof value === 'object' && value !== null) {
-			applyCssVars(value as Record<string, object>, varName);
+			clearCssVars(value as Record<string, object>, target, varName);
 		} else {
-			root.style.setProperty(varName, String(value));
+			target.style.removeProperty(varName);
 		}
 	}
 }
@@ -38,6 +85,7 @@ export const theme = {
 	},
 
 	set mode(value: ThemeMode) {
+		cancelActiveTransition();
 		mode = value;
 
 		applyCssVars(themes[value].colors);
@@ -57,11 +105,24 @@ export const theme = {
 			typeof document === 'undefined' ||
 			typeof window === 'undefined' ||
 			window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-			typeof document.startViewTransition !== 'function'
+			typeof Element.prototype.animate !== 'function'
 		) {
 			theme.mode = value;
 			return;
 		}
+
+		const root = document.documentElement;
+		const fallbackBg = themes[mode].colors.background.base;
+		const currentBaseBg =
+			activeTransition !== null
+				? root.style.getPropertyValue('--color-background-base') || fallbackBg
+				: fallbackBg;
+
+		cancelActiveTransition();
+
+		const immediateEls = Array.from(
+			document.querySelectorAll<HTMLElement>('[data-theme-immediate]')
+		);
 
 		const x = origin?.x ?? window.innerWidth / 2;
 		const y = origin?.y ?? window.innerHeight / 2;
@@ -70,32 +131,64 @@ export const theme = {
 			Math.max(y, window.innerHeight - y)
 		);
 
-		void tick().then(() => {
-			const root = document.documentElement;
-			const cleanup = (): void => {
-				delete root.dataset.themeTransitioning;
-				root.style.removeProperty('--vt-x');
-				root.style.removeProperty('--vt-y');
-				root.style.removeProperty('--vt-end-radius');
-			};
+		root.style.setProperty('--color-background-base', currentBaseBg);
+		mode = value;
+		if (typeof localStorage !== 'undefined') {
+			localStorage.setItem('theme', value);
+		}
 
-			root.style.setProperty('--vt-x', `${x}px`);
-			root.style.setProperty('--vt-y', `${y}px`);
-			root.style.setProperty('--vt-end-radius', `${endRadius}px`);
-			root.dataset.themeTransitioning = 'true';
+		for (const el of immediateEls) {
+			applyCssVars(themes[value].colors, '--color', false, el);
+		}
 
-			try {
-				const transition = document.startViewTransition(async () => {
-					theme.mode = value;
-					await tick();
-				});
+		const waveEl = document.createElement('div');
+		waveEl.dataset.themeWave = 'true';
+		waveEl.setAttribute('aria-hidden', 'true');
+		waveEl.style.backgroundColor = themes[value].colors.background.base;
+		waveEl.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+		document.body.appendChild(waveEl);
 
-				void transition.finished.catch(() => {}).finally(cleanup);
-			} catch {
-				cleanup();
-				theme.mode = value;
+		const animation = waveEl.animate(
+			[
+				{ clipPath: `circle(0px at ${x}px ${y}px)` },
+				{ clipPath: `circle(${endRadius}px at ${x}px ${y}px)` }
+			],
+			{
+				duration: 900,
+				easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+				fill: 'forwards'
 			}
-		});
+		);
+
+		const transitionRecord: ActiveThemeTransition = {
+			targetMode: value,
+			animation,
+			waveEl,
+			colorTimer: undefined,
+			immediateEls
+		};
+
+		transitionRecord.colorTimer = window.setTimeout(() => {
+			if (activeTransition !== transitionRecord) return;
+			applyCssVars(themes[value].colors, '--color', true);
+		}, 200);
+
+		activeTransition = transitionRecord;
+
+		void animation.finished
+			.catch(() => {})
+			.finally(() => {
+				if (activeTransition !== transitionRecord) return;
+				if (transitionRecord.colorTimer !== undefined) {
+					window.clearTimeout(transitionRecord.colorTimer);
+				}
+				applyCssVars(themes[value].colors);
+				for (const el of transitionRecord.immediateEls) {
+					clearCssVars(themes[value].colors, el);
+				}
+				waveEl.remove();
+				activeTransition = null;
+			});
 	},
 
 	toggle() {

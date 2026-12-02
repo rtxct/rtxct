@@ -4,7 +4,7 @@
 		"home": "Início",
 		"projects": "Projetos",
 		"contact": "Contato",
-		"internals": "Operacionais",
+		"internals": "Internos",
 		"themes": {
 			"dark": "Escuro",
 			"light": "Claro"
@@ -16,5 +16,38 @@
 			"selectLocale": "Selecionar idioma",
 			"language": "Idioma"
 		}
+	},
+	"home": {
+		"skip": "Pular",
+		"aria": {
+			"section": "Introdução",
+			"previous": "Slide anterior",
+			"next": "Próximo slide",
+			"pagination": "Paginação dos slides",
+			"goToSlide": "Ir para o slide",
+			"skip": "Pular animação de digitação"
+		},
+		"slides": [
+			{
+				"id": "intro",
+				"title": "Quem eu sou:",
+				"body": "Sou engenheiro de software focado em construir sistemas rápidos, confiáveis e bem projetados, do navegador até o runtime. Gosto de transformar problemas complexos em interfaces limpas e bases de código sustentáveis, onde cada interação parece intencional e responsiva."
+			},
+			{
+				"id": "craft",
+				"title": "Como eu trabalho:",
+				"body": "Prezo muito por clareza, desempenho e fundamentos sólidos de engenharia. Seja prototipando uma nova experiência ou refinando uma arquitetura existente, prefiro abstrações enxutas, tipagem estrita e detalhes visuais consistentes em temas claros e escuros."
+			},
+			{
+				"id": "stack",
+				"title": "Com o que construo:",
+				"body": "A maior parte do meu trabalho envolve TypeScript, Svelte, padrões modernos da web e ferramentas voltadas para Linux. Gosto de unir primitivas leves no frontend com APIs bem estruturadas, gerenciamento de estado limpo e animações fluidas sem abrir mão da acessibilidade."
+			},
+			{
+				"id": "explore",
+				"title": "Explore mais:",
+				"body": "Fique à vontade para navegar pela seção de Projetos para ver construções e experimentos selecionados, conferir Internos para olhar por baixo do capô ou acessar Contato caso queira colaborar ou trocar uma ideia."
+			}
+		]
 	}
 }

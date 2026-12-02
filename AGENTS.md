@@ -69,6 +69,8 @@ Always use **`yarn`** — **never `npm`**.
     │   │   └── logo.svg                # Brand SVG logo (viewBox="0 0 385 130", stroke="currentColor")
     │   ├── components/
     │   │   ├── cursor.svelte           # Custom animated "Bibata" SVG cursor & global cursor hiding
+    │   │   ├── body/
+    │   │   │   └── item.svelte         # Reusable L-corner-bordered content frame (`children` snippet)
     │   │   └── header/
     │   │       ├── navbar.svelte       # Global header navigation bar
     │   │       └── selector.svelte     # Reusable circular button + vertical dropdown selector
@@ -78,6 +80,7 @@ Always use **`yarn`** — **never `npm`**.
     │   ├── themes/
     │   │   ├── dark.theme.json         # Dark theme palette
     │   │   └── light.theme.json        # Light theme palette
+    │   ├── home-typing.svelte.ts       # Module-level per-slide live typewriter state & rAF ticker
     │   ├── i18n.svelte.ts              # Reactive i18n state (`i18n.lang`, `i18n.t`, `i18n.locales`, `i18n.init()`)
     │   └── theme.svelte.ts             # Reactive theme state (`theme.mode`, `theme.modes`, `theme.toggle()`, `theme.init()`)
     └── routes/
@@ -104,9 +107,8 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 ### 4.1 Global Shell (`src/app.html` & `src/routes/+layout.svelte`)
 
 - `src/app.html` loads `JetBrains Mono Nerd Font` from `/fonts/JetBrainsMonoNerdFont-Regular.ttf`, binds `--font-primary`, and maps Bootstrap's global variables (`--bs-font-sans-serif`, `--bs-font-monospace`, `--bs-body-font-family`, `--bs-body-bg`, `--bs-body-color`, `--bs-border-color`, `--bs-link-color`, `--bs-link-hover-color`) to `--font-primary` and our `--color-*` theme variables.
-- `html { min-height: 100dvh; }` ensures the root `<html>` element always spans the full viewport height even on short or empty pages. Without this, `:global(*) { cursor: none !important; }` in `cursor.svelte` only hides the native OS cursor inside `<html>`'s box, causing both the native cursor and custom SVG cursor to appear below short content.
-- `html, body` sets `background-color: var(--color-background-base);` and `color: var(--color-text-primary);` globally across all routes.
-- `src/app.html` also defines `::view-transition-*` rules for `root` (disabling default cross-fades so `theme.setMode` drives a crisp circular `clip-path` wipe) and `custom-cursor` (keeping the SVG cursor above the transition layer), plus `html[data-theme-transitioning]` to temporarily disable CSS transitions while capturing the new-theme snapshot.
+- `html { min-height: 100dvh; background-color: var(--color-background-base); }` ensures the root `<html>` element always spans the full viewport height even on short or empty pages (preventing `:global(*) { cursor: none !important; }` from revealing the OS cursor below short content) and holds the base background behind `body`.
+- `html body { background-color: transparent; }` overrides Bootstrap's `body` background so a live `div[data-theme-wave]` overlay (`position: fixed; inset: 0; z-index: -1; pointer-events: none;`) can animate between `html`'s background and the foreground content (`color: var(--color-text-primary); transition: color 0.3s ease;`, disabled under `prefers-reduced-motion: reduce`).
 - `src/routes/+layout.svelte` imports `bootstrap/dist/css/bootstrap.min.css` (CSS only; no Bootstrap JS so SSR stays safe and Svelte 5 `$state` controls interactivity), initializes both theme and i18n on mount (`theme.init()`, `i18n.init()`), sets the favicon, and renders `<Cursor />` and `<Navbar />` globally above `{@render children()}`.
 
 ### 4.2 Theming (`src/lib/theme.svelte.ts` & `src/lib/themes/*.theme.json`)
@@ -114,8 +116,8 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - Uses Svelte 5 `$state<ThemeMode>('dark')` where `export type ThemeMode = keyof typeof themes` (`'dark' | 'light'`).
 - `theme.init()` runs in the browser, reading `localStorage.getItem('theme')` or falling back to `window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'`.
 - `theme.modes` exposes `Object.keys(themes) as ThemeMode[]` for building selector menus.
-- Setting `theme.mode` (or calling `theme.toggle()`) calls `applyCssVars(themes[value].colors)` and persists the selection to `localStorage`.
-- `theme.setMode(value, origin?)` animates theme switches using `document.startViewTransition` and a `clipPath` circle expanding from `origin` (e.g. the theme selector button center) to the farthest viewport corner (`900ms`, `cubic-bezier(0.4, 0, 0.2, 1)`), falling back cleanly to instant `theme.mode = value` when unsupported or under `prefers-reduced-motion: reduce`.
+- Setting `theme.mode` (or calling `theme.toggle()`) cancels any active wave transition, calls `applyCssVars(themes[value].colors)`, and persists the selection to `localStorage`.
+- `theme.setMode(value, origin?)` animates theme switches **asynchronously** without blocking DOM updates, live typing (`home-typing.svelte.ts`), or the custom cursor: it preserves the previous `--color-background-base` on `<html>`, immediately scopes target `--color-*` variables onto any `[data-theme-immediate]` elements (`applyCssVars(..., el)` at `0ms`) so controls near the wave origin update in sync with the wave without waiting for the global swap, appends an `aria-hidden` `div[data-theme-wave]` (`z-index: -1`) painted with the target `background.base`, animates `clipPath` via the Web Animations API (`Element.prototype.animate`) from `origin` to the farthest viewport corner (`900ms`, `cubic-bezier(0.4, 0, 0.2, 1)`), updates all non-base foreground/surface/accent CSS variables on `:root` after `200ms` (`skipBaseBackground = true`), and commits `--color-background-base`, clears inline overrides from `[data-theme-immediate]` (`clearCssVars`), and removes the wave element on `animation.finished` (handling rapid consecutive switches via `cancelActiveTransition()` and falling back cleanly to instant `theme.mode = value` when unsupported or under `prefers-reduced-motion: reduce`).
 - `applyCssVars()` recursively flattens JSON keys from `colors` into `--color-<group>-<kebab-case-key>` properties on `document.documentElement.style`:
 
 | CSS Variable | Dark Value (`dark.theme.json`) | Light Value (`light.theme.json`) |
@@ -146,7 +148,7 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - Disabled automatically on `(pointer: coarse)` or `(prefers-reduced-motion: reduce)` (falling back to `cursor: auto !important` and hiding `.cursor-canvas`).
 - Tracks `mousemove`, `mousedown`, `mouseup`, and `mouseover` (detecting interactive targets via `target?.closest('button, a, [role="button"], input, select, textarea')`).
 - Animates a 4-vertex rounded polygon (`noseTip`, `rightWingPos`, `backNotch`, `leftWingPos`) via `requestAnimationFrame` with angle interpolation (`lerpAngle`), wing inertia, and stretch clamping (`clampOffset`).
-- Uses `:global(*) { cursor: none !important; }` to hide the native cursor across all elements, and sets `view-transition-name: custom-cursor;` on `.cursor-canvas` so it remains layered above root theme transitions.
+- Uses `:global(*) { cursor: none !important; }` to hide the native cursor across all elements while rendering `.cursor-canvas` at `z-index: 9999`.
 - Uses **only theme CSS variables**:
   - Default gradient (`#bibata-ice-fill`): `--color-text-primary` to `color-mix(in srgb, var(--color-text-primary) 82%, var(--color-text-secondary))`.
   - Hover gradient (`#bibata-ice-hover`): `--color-text-primary` across `0%–45%`, transitioning at `100%` to `color-mix(in srgb, var(--color-text-primary) 40%, var(--color-accent-primary))` so only a subtle corner highlight picks up the accent color on interactive hover.
@@ -160,11 +162,26 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - `navbar.svelte` uses a 3-column CSS grid (`.site-header`, `grid-template-columns: 1fr auto 1fr; align-items: center;`) alongside Bootstrap layout utilities (`w-100`, `d-flex`, `d-inline-flex`, `align-items-center`, `gap-*`, `mx-auto`, `border-0`, `bg-transparent`, `text-decoration-none`). Custom grid/link classes use `.site-header` and `.site-nav-link` to avoid colliding with Bootstrap's `.navbar` / `.nav-link` classes:
   1. **Left**: Home link (`resolve('/')`) displaying `#lib/assets/logo.svg` via CSS alpha `mask` (`-webkit-mask` / `mask`) + `background-color: currentColor` with no border, padding, or background box (`height: 2rem; aspect-ratio: 385 / 130;`).
   2. **Center**: `<nav>` (`position-relative`) with `Home` (`/`), `Projects` (`/projects`), and `Contact` (`/contact`), plus a shared `.nav-indicator` element measured via `offsetLeft` / `offsetWidth` (`tick()`, `ResizeObserver`, `document.fonts.ready`) that smoothly slides (`translateX` + `width`) between active links in `--color-accent-primary`.
-  3. **Right**: Two `<Selector>` instances inside `<div class="d-flex align-items-center gap-2 mx-auto">` (coordinated via `openMenu = $state<'theme' | 'locale' | null>(null)` so opening one closes the other) followed by an `Internals` button at the far right:
-     - **Theme `<Selector>`**: Renders custom `trigger` and `option` snippets using `#snippet themeIcon(mode, size)` with explicit `width`/`height` SVG attributes (`17` on trigger, `15` in dropdown items), and invokes `theme.setMode(mode, origin)` for the circular View Transition wipe.
+  3. **Right**: Two `<Selector>` instances inside `<div class="d-flex align-items-center gap-2 mx-auto" data-theme-immediate>` (coordinated via `openMenu = $state<'theme' | 'locale' | null>(null)` so opening one closes the other, with `data-theme-immediate` ensuring both selector triggers and menus update colors immediately at `0ms` alongside the circular wave origin) followed by an `Internals` button at the far right:
+     - **Theme `<Selector>`**: Renders custom `trigger` and `option` snippets using `#snippet themeIcon(mode, size)` with explicit `width`/`height` SVG attributes (`17` on trigger, `15` in dropdown items), and invokes `theme.setMode(mode, origin)` for the non-blocking circular background wave.
      - **Language `<Selector>`**: Uses default label rendering (`EN` / `BR` from `i18n.locales`).
   - Logo, nav links, and `Internals` scale subtly up on hover (`1.06`) and down on press (`0.95`), respecting `prefers-reduced-motion`.
 - All visible text, `aria-label`, and `title` attributes come from `i18n.t.navbar`.
+
+### 4.6 Reusable Body Item & Home Carousel (`src/lib/components/body/item.svelte`, `src/lib/home-typing.svelte.ts`, `src/routes/+page.svelte`)
+
+- `src/lib/components/body/item.svelte` is a reusable layout container (`Props`: optional `children` `Snippet`, `class`, and `contentClass`) that draws L-shaped corner borders at the **top-left** (`::before`) and **bottom-right** (`::after`) in `--color-text-primary` around an inner `.body-item-content` `<div>` capable of wrapping arbitrary text, images, or composite layouts. On the first mount after a page reload (guarded by module-level `hasPlayedIntro`), the corner bars stay hidden (`intro-waiting`) until fonts and body content have loaded (`document.fonts.ready` + `220ms`), then slowly fade in from the same `--corner-offset` (`12px`) diagonal distance into place (`1.1s`, `cubic-bezier(0.25, 0.8, 0.25, 1)`); once done, hovering smoothly shifts them diagonally outward by `--corner-offset` (`12px`), respecting `prefers-reduced-motion`.
+- `src/lib/home-typing.svelte.ts` manages per-slide live typewriter state (`started`, `chars`, `done`, `nextTickAt`) keyed by `slide.id` at module scope so progress resets on full browser reload while surviving SPA navigation:
+  - `homeTyping.startSlide(id)` starts a slide once (`prefers-reduced-motion: reduce` marks it immediately `done`); visiting another slide starts that slide while previously started slides continue advancing independently in a single shared `requestAnimationFrame` loop that stops automatically once all started slides finish.
+  - `homeTyping.skipSlide(id)` immediately finishes only the specified slide.
+  - `homeTyping.getDisplay(slide)` returns `{ title, body, inTitle, done }`, returning full localized text once `done` so language switches never truncate completed slides.
+- `src/routes/+page.svelte` composes `<Item>` inside a centered 4-slide text showcase driven by `i18n.t.home` (`slides` array, `skip`, and `aria` strings):
+  - **Layout-locked live typing**: Stacks an invisible `.slide-ghost` holding the full slide text behind `.slide-live` in a CSS Grid cell (`grid-area: 1 / 1`) to prevent height jumps while typing, paired with a blinking `--color-accent-primary` `.typing-caret`.
+  - **Per-slide Skip button**: Renders `.skip-btn` inside `<Item>` (`.slide-footer`) only while `!typed.done`, removing itself automatically when clicked or when typing finishes naturally.
+  - **Side navigation arrows** (`.arrow-btn`) wrap-navigate between the 4 slides (`prevSlide` / `nextSlide`), also triggered via `ArrowLeft` / `ArrowRight` keyboard shortcuts when not typing in an input.
+  - **Slide transition**: Uses `{#key activeIndex}` with an in-only `fly` transition (`x: direction * 24`, `240ms`, `0ms` under `prefers-reduced-motion: reduce`) to avoid double-height layout jumps.
+  - **Bottom pagination dots** (`.dots`, `role="tablist"`) render 4 circular buttons keyed by `slide.id`, highlighting the active dot in `--color-accent-primary`.
+  - `.skip-btn`, `.arrow-btn`, and `.dot` all include subtle hover scale-up and `:active` scale-down feedback respecting `prefers-reduced-motion`.
 
 ---
 

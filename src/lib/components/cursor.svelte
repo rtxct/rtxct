@@ -219,7 +219,6 @@
         height: 100vh;
         pointer-events: none;
         z-index: 9999;
-        view-transition-name: custom-cursor;
     }
 
     .fill-start {

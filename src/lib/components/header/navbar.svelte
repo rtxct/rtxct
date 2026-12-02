@@ -210,7 +210,7 @@
 	</nav>
 
 	<div class="right-section d-flex align-items-center w-100">
-		<div class="d-flex align-items-center gap-2 mx-auto">
+		<div class="d-flex align-items-center gap-2 mx-auto" data-theme-immediate>
 			<Selector
 				options={themeOptions}
 				value={theme.mode}

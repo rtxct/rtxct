@@ -16,5 +16,38 @@
 			"selectLocale": "Select language",
 			"language": "Language"
 		}
+	},
+	"home": {
+		"skip": "Skip",
+		"aria": {
+			"section": "Introduction",
+			"previous": "Previous slide",
+			"next": "Next slide",
+			"pagination": "Slide pagination",
+			"goToSlide": "Go to slide",
+			"skip": "Skip typing animation"
+		},
+		"slides": [
+			{
+				"id": "intro",
+				"title": "Who I am:",
+				"body": "I am a software engineer focused on building fast, reliable, and thoughtfully designed systems from the browser down to the runtime. I enjoy turning complex problems into clean interfaces and maintainable codebases where every interaction feels intentional and responsive."
+			},
+			{
+				"id": "craft",
+				"title": "How I work:",
+				"body": "I care deeply about clarity, performance, and strong engineering fundamentals. Whether prototyping a new user experience or tightening an existing architecture, I prefer minimal abstractions, strict typing, and consistent visual details that respect both dark and light environments."
+			},
+			{
+				"id": "stack",
+				"title": "What I build with:",
+				"body": "Most of my work revolves around TypeScript, Svelte, modern web standards, and Linux-first tooling. I like pairing lean frontend primitives with well-structured APIs, clean state management, and smooth native animations that never sacrifice accessibility."
+			},
+			{
+				"id": "explore",
+				"title": "Explore further:",
+				"body": "Feel free to browse the Projects section to see selected builds and experiments, check Internals for a closer look under the hood, or head over to Contact if you would like to collaborate, share ideas, or talk shop."
+			}
+		]
 	}
 }
