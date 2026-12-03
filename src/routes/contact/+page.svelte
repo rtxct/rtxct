@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { i18n } from '#lib/i18n.svelte.ts';
-	import Form from './form/form.svelte';
-	import Socials from './socials/socials.svelte';
+	import Form from './components/form/form.svelte';
+	import Socials from './components/socials/socials.svelte';
 	import './styles/contact-layout.css';
 </script>
 

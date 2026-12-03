@@ -1,14 +1,14 @@
 import type { Component } from 'svelte';
 import type { i18n } from '#lib/i18n.svelte.ts';
-import Project1 from '../project-1/project-1.svelte';
-import Project2 from '../project-2/project-2.svelte';
-import Project3 from '../project-3/project-3.svelte';
-import Project4 from '../project-4/project-4.svelte';
-import Project5 from '../project-5/project-5.svelte';
-import Project6 from '../project-6/project-6.svelte';
-import Project7 from '../project-7/project-7.svelte';
-import Project8 from '../project-8/project-8.svelte';
-import Project9 from '../project-9/project-9.svelte';
+import Project1 from '../components/project-1/project-1.svelte';
+import Project2 from '../components/project-2/project-2.svelte';
+import Project3 from '../components/project-3/project-3.svelte';
+import Project4 from '../components/project-4/project-4.svelte';
+import Project5 from '../components/project-5/project-5.svelte';
+import Project6 from '../components/project-6/project-6.svelte';
+import Project7 from '../components/project-7/project-7.svelte';
+import Project8 from '../components/project-8/project-8.svelte';
+import Project9 from '../components/project-9/project-9.svelte';
 
 export type ProjectId = keyof typeof i18n.t.projects.items;
 

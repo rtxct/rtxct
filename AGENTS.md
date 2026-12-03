@@ -116,14 +116,16 @@ Always use **`yarn`** — **never `npm`**.
         ├── styles/                     # app-shell.css, page-transition.css, home-stage.css, home-slide.css, home-arrows.css, home-dots.css
         ├── projects/
         │   ├── +page.svelte            # Projects route (`/projects`)
+        │   ├── components/
+        │   │   └── project-{1..9}/     # Each: project-N.svelte + logic/ + optional styles/
         │   ├── logic/                  # projects-registry.ts, projects-filter.ts
-        │   ├── styles/                 # projects-layout.css, projects-empty.css
-        │   └── project-{1..9}/         # Each: project-N.svelte + logic/ + optional styles/
+        │   └── styles/                 # projects-layout.css, projects-empty.css
         └── contact/
             ├── +page.svelte            # Contact route (`/contact`)
-            ├── styles/contact-layout.css
-            ├── form/                   # form.svelte + logic/contact-form.ts + styles/contact-form.css
-            └── socials/                # socials.svelte + logic/socials-links.ts + styles/
+            ├── components/
+            │   ├── form/               # form.svelte + logic/contact-form.ts + styles/contact-form.css
+            │   └── socials/            # socials.svelte + logic/socials-links.ts + styles/
+            └── styles/contact-layout.css
 ```
 
 ### Path Aliases
@@ -219,15 +221,15 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 ### 4.9 Reusable Filter & Projects Route (`src/lib/components/utils/filter/`, `src/routes/projects/`)
 
 - `src/lib/components/utils/filter/filter.svelte` (`logic/filter-helpers.ts`, `styles/`: `filter-field.css`, `filter-clear.css`) provides a reusable bindable search input with search icon and clear button.
-- `src/routes/projects/project-1/` through `project-9/` each isolate `<Project>` composition plus their own `logic/` data/config and `styles/` preview rules.
+- `src/routes/projects/components/project-1/` through `project-9/` each isolate `<Project>` composition plus their own `logic/` data/config and `styles/` preview rules.
 - `src/routes/projects/+page.svelte` (`logic/`: `projects-registry.ts`, `projects-filter.ts`; `styles/`: `projects-layout.css`, `projects-empty.css`) mounts `<Filter>` above a responsive 3/2/1-column grid of `project-1`..`project-9`.
 
 ### 4.10 Reusable Button, Input & Contact Route (`src/lib/components/utils/button/`, `src/lib/components/utils/input/`, `src/routes/contact/`)
 
 - `src/lib/components/utils/button/button.svelte` (`logic/button-types.ts`, `styles/`: `button-base.css`, `button-variants.css`) provides `default` and `primary` theme-aware action/submit buttons.
 - `src/lib/components/utils/input/input.svelte` (`logic/input-types.ts`, `styles/`: `input-label.css`, `input-control.css`) provides a reusable typed form field (`kind: 'input' | 'message'`, `inputType`, `labelAlign: 'left' | 'right'`, bindable `value`).
-- `src/routes/contact/socials/socials.svelte` (`logic/socials-links.ts`, `styles/`: `socials-card.css`, `socials-list.css`) isolates `<Item compact>` with mock LinkedIn/GitHub entries and a bottom WhatsApp `<Button>`.
-- `src/routes/contact/form/form.svelte` (`logic/contact-form.ts`, `styles/contact-form.css`) isolates `<Input kind="input">` (`Name`, `Contact`), `<Input kind="message">` (`Message`), and submit `<Button variant="primary">` as a UI-only mock form.
+- `src/routes/contact/components/socials/socials.svelte` (`logic/socials-links.ts`, `styles/`: `socials-card.css`, `socials-list.css`) isolates `<Item compact>` with mock LinkedIn/GitHub entries and a bottom WhatsApp `<Button>`.
+- `src/routes/contact/components/form/form.svelte` (`logic/contact-form.ts`, `styles/contact-form.css`) isolates `<Input kind="input">` (`Name`, `Contact`), `<Input kind="message">` (`Message`), and submit `<Button variant="primary">` as a UI-only mock form.
 - `src/routes/contact/+page.svelte` (`styles/contact-layout.css`) arranges `<Socials />` and `<Form />` in a responsive 2-column / 1-column mobile grid.
 
 ---
