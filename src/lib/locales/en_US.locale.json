@@ -162,5 +162,21 @@
 			"messagePlaceholder": "Write your message...",
 			"submit": "Submit"
 		}
+	},
+	"error": {
+		"aria": {
+			"section": "Error"
+		},
+		"notFound": {
+			"title": "Where are you going?",
+			"description": "There is nothing to see here.",
+			"codeLabel": "Error 404"
+		},
+		"serverError": {
+			"title": "Oops",
+			"subtitle": "Something went wrong...",
+			"description": "Try again later.",
+			"codeLabel": "Error 500"
+		}
 	}
 }

@@ -65,6 +65,8 @@ Always use **`yarn`** — **never `npm`**.
     ├── app.html                        # HTML shell, font-face, --font-primary, full viewport & base bg
     ├── lib/
     │   ├── assets/
+    │   │   ├── 404.svg                 # Error 404 artwork (`viewBox="0 0 248 115"`, stroke="currentColor")
+    │   │   ├── 500.svg                 # Error 500 artwork (`viewBox="0 0 248 115"`, stroke="currentColor")
     │   │   ├── chevron.svg             # Reusable single chevron (`24x24`, stacked for double arrow)
     │   │   ├── close.svg               # Clear/close (`X`) icon (`24x24`)
     │   │   ├── favicon.svg             # App icon (`<>` chevrons)
@@ -132,10 +134,11 @@ Always use **`yarn`** — **never `npm`**.
     │   ├── i18n.svelte.ts              # Reactive i18n state (`i18n.lang`, `i18n.t`, `i18n.locales`, `i18n.init()`)
     │   └── theme.svelte.ts             # Reactive theme state (glob-loaded themes, `DEFAULT_THEME_MODE = 'sepia'`, `isThemeMode()`, `theme.setMode()`, `theme.init()`)
     └── routes/
+        ├── +error.svelte               # Global SvelteKit error boundary (`404` & `5xx` error views)
         ├── +layout.svelte              # Root layout importing __logic/{app-init,page-transition}.ts + __styles/{app-shell,page-transition}.css
         ├── +page.svelte                # Home route (`/`) importing __logic/ + __styles/
-        ├── __logic/                    # app-init.ts, page-transition.ts, home-carousel.ts, home-keyboard.ts
-        ├── __styles/                   # app-shell.css, page-transition.css, home-stage.css, home-slide.css, home-arrows.css, home-dots.css
+        ├── __logic/                    # app-init.ts, error-page.ts, page-transition.ts, home-carousel.ts, home-keyboard.ts
+        ├── __styles/                   # app-shell.css, error-page.css, page-transition.css, home-stage.css, home-slide.css, home-arrows.css, home-dots.css
         ├── projects/
         │   ├── +page.svelte            # Projects route (`/projects`)
         │   ├── __components/
@@ -248,6 +251,12 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - `src/routes/contact/__components/socials/socials.svelte` (`__logic/socials-links.ts`, `__styles/`: `socials-card.css`, `socials-list.css`) isolates `<Item compact>` with mock LinkedIn/GitHub entries and a bottom WhatsApp `<Button>`.
 - `src/routes/contact/__components/form/form.svelte` (`__logic/contact-form.ts`, `__styles/contact-form.css`) isolates `<Input kind="input">` (`Name`, `Contact`), `<Input kind="message">` (`Message`), and submit `<Button variant="primary">` as a UI-only mock form.
 - `src/routes/contact/+page.svelte` (`__styles/contact-layout.css`) arranges `<Socials />` and `<Form />` in a responsive 2-column / 1-column mobile grid.
+
+### 4.11 Error Pages (`src/routes/+error.svelte`)
+
+- Modularized with `src/routes/__logic/error-page.ts` (`resolveErrorVariant`, `isServerErrorStatus`, `getErrorArtworkUrl`) and `src/routes/__styles/error-page.css`.
+- Reads `page.status` from `$app/state`: renders the centered `404` view (`Where are you going?`, `404.svg`, `There is nothing to see here.`) when `status === 404`, and renders the `500` view (`Oops`, `Something went wrong...`, `500.svg`, `Try again later.`) for any `500–599` status range (and as a fallback for other unexpected error statuses).
+- Renders `#lib/assets/404.svg` and `#lib/assets/500.svg` (`aspect-ratio: 248 / 115`) via CSS `mask` + `background-color: var(--color-text-primary)` inside the persistent `<Navbar />` / `<Footer />` shell with full `en_US` / `pt_BR` localization under `i18n.t.error`.
 
 ---
 

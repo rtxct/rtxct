@@ -1,0 +1,71 @@
+.error-page {
+	flex: 1;
+	padding-block: 2rem;
+	overflow-x: clip;
+}
+
+.error-content {
+	width: 100%;
+	max-width: 32rem;
+	gap: 2.25rem;
+}
+
+.error-header {
+	gap: 0.75rem;
+}
+
+.error-title {
+	color: var(--color-text-primary);
+	font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+	font-weight: 500;
+	line-height: 1.4;
+	transition: color 0.3s ease;
+}
+
+.error-subtitle {
+	color: var(--color-text-secondary);
+	font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+	font-weight: 400;
+	line-height: 1.5;
+	transition: color 0.3s ease;
+}
+
+.error-code-art {
+	display: block;
+	width: clamp(10.5rem, 34vw, 15.5rem);
+	aspect-ratio: 248 / 115;
+	background-color: var(--color-text-primary);
+	-webkit-mask: var(--error-art-url) no-repeat center / contain;
+	mask: var(--error-art-url) no-repeat center / contain;
+	transition: background-color 0.3s ease;
+}
+
+.error-description {
+	color: var(--color-text-secondary);
+	font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+	line-height: 1.5;
+	transition: color 0.3s ease;
+}
+
+@media (max-width: 767.98px) {
+	.error-page {
+		padding-block: 1.5rem;
+	}
+
+	.error-content {
+		gap: 1.75rem;
+	}
+
+	.error-header {
+		gap: 0.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.error-title,
+	.error-subtitle,
+	.error-code-art,
+	.error-description {
+		transition: none;
+	}
+}
