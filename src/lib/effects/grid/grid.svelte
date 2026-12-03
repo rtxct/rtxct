@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { buildParticleGrid, computeCircleRadius, type Particle } from './logic/effect-grid.ts';
-	import { observeEffectPalette, type EffectPalette } from './logic/effect-palette.ts';
-	import { renderParticleGrid, type PointerTracker } from './logic/effect-renderer.ts';
-	import './styles/effect-canvas.css';
+	import { buildParticleGrid, computeCircleRadius, type Particle } from './logic/grid.ts';
+	import { observeEffectPalette, type EffectPalette } from './logic/grid-palette.ts';
+	import { renderParticleGrid, type PointerTracker } from './logic/grid-renderer.ts';
+	import './styles/grid-canvas.css';
 
 	let canvasEl = $state<HTMLCanvasElement>();
 

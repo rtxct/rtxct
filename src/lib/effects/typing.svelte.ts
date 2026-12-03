@@ -1,5 +1,5 @@
 import { untrack } from 'svelte';
-import { i18n } from './i18n.svelte.ts';
+import { i18n } from '../i18n.svelte.ts';
 
 export interface HomeSlide {
 	id: string;

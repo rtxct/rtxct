@@ -1,5 +1,5 @@
-import { TAU, type Particle } from './effect-grid.ts';
-import type { EffectPalette } from './effect-palette.ts';
+import { TAU, type Particle } from './grid.ts';
+import type { EffectPalette } from './grid-palette.ts';
 
 export interface PointerTracker {
 	mouseX: number;

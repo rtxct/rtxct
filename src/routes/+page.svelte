@@ -2,7 +2,7 @@
 	import { fly } from 'svelte/transition';
 	import Item from '#lib/components/body/item/item.svelte';
 	import Arrow from '#lib/components/utils/arrow/arrow.svelte';
-	import { homeTyping } from '#lib/home-typing.svelte.ts';
+	import { homeTyping } from '#lib/effects/typing.svelte.ts';
 	import { i18n } from '#lib/i18n.svelte.ts';
 	import {
 		getNavigationDirection,

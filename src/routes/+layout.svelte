@@ -6,7 +6,7 @@
 	import { onMount } from 'svelte';
 	import { onNavigate } from '$app/navigation';
 	import Cursor from '#lib/components/cursor/cursor.svelte';
-	import Effect from '#lib/components/effect/effect.svelte';
+	import Effect from '#lib/effects/grid/grid.svelte';
 	import Footer from '#lib/components/footer/footer.svelte';
 	import Navbar from '#lib/components/header/navbar/navbar.svelte';
 	import { initializeApp } from './logic/app-init.ts';
