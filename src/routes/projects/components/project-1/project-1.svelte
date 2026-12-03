@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Project from '#lib/components/body/project/project.svelte';
 	import { i18n } from '#lib/i18n.svelte.ts';
-	import { CHART_NODES, CHART_POINTS } from './logic/project-1-data.ts';
+	import { PROJECT_1_LAYERS } from './logic/project-1-data.ts';
 	import './styles/project-1-preview.css';
 
 	const project = $derived(i18n.t.projects.items.project1);
@@ -14,18 +14,11 @@
 	tags={project.tags}
 >
 	{#snippet preview()}
-		<svg viewBox="0 0 180 68" class="p1-svg" fill="none">
-			<polyline
-				points={CHART_POINTS}
-				stroke="var(--color-accent-primary)"
-				stroke-width="2"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-			/>
-			<line x1="8" y1="56" x2="172" y2="56" stroke="var(--color-border-strong)" stroke-width="1" />
-			{#each CHART_NODES as node (node.cx)}
-				<circle cx={node.cx} cy={node.cy} r="3" fill="var(--color-accent-primary)" />
+		<div class="p1-svg" aria-hidden="true">
+			{#each PROJECT_1_LAYERS as layer (layer.id)}
+				<span class={`p1-layer p1-layer-${layer.tone}`} style:--layer-url={`url("${layer.url}")`}
+				></span>
 			{/each}
-		</svg>
+		</div>
 	{/snippet}
 </Project>

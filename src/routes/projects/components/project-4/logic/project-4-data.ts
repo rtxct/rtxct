@@ -1,12 +1,13 @@
-export const DOT_ROWS = [14, 34, 54] as const;
-export const DOT_COLS = [20, 48, 76, 104, 132, 160] as const;
+import project4DotsAccent from '#lib/assets/project-4-dots-accent.svg';
+import project4DotsMuted from '#lib/assets/project-4-dots-muted.svg';
 
-export function getDotRadius(cx: number, cy: number): number {
-	if (cx === 104 && cy === 34) return 1.8;
-	if (cx >= 76 && cx <= 132) return 4.2;
-	return 2.6;
+export interface Project4Layer {
+	id: 'muted' | 'accent';
+	tone: 'muted' | 'accent';
+	url: string;
 }
 
-export function getDotColor(cx: number): string {
-	return cx >= 76 && cx <= 132 ? 'var(--color-accent-primary)' : 'var(--color-text-muted)';
-}
+export const PROJECT_4_LAYERS: readonly Project4Layer[] = [
+	{ id: 'muted', tone: 'muted', url: project4DotsMuted },
+	{ id: 'accent', tone: 'accent', url: project4DotsAccent }
+];

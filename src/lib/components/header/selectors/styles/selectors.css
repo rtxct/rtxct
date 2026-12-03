@@ -11,3 +11,11 @@
 	justify-content: center;
 	gap: 1rem;
 }
+
+.selector-theme-icon {
+	display: block;
+	flex-shrink: 0;
+	background-color: currentColor;
+	-webkit-mask: var(--icon-url) no-repeat center / contain;
+	mask: var(--icon-url) no-repeat center / contain;
+}

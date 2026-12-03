@@ -21,6 +21,15 @@
 	transform: scale(0.92);
 }
 
+.filter-clear-icon {
+	display: block;
+	width: 0.875rem;
+	height: 0.875rem;
+	background-color: currentColor;
+	-webkit-mask: var(--icon-url) no-repeat center / contain;
+	mask: var(--icon-url) no-repeat center / contain;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.filter-clear {
 		transition: none;

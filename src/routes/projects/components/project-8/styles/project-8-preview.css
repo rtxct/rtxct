@@ -1,4 +1,22 @@
 .p8-svg {
+	position: relative;
 	width: 100%;
 	height: 100%;
+}
+
+.p8-layer {
+	position: absolute;
+	inset: 0;
+	display: block;
+	-webkit-mask: var(--layer-url) no-repeat center / contain;
+	mask: var(--layer-url) no-repeat center / contain;
+}
+
+.p8-layer-trail {
+	background-color: var(--color-border-strong);
+}
+
+.p8-layer-cursor {
+	background-color: var(--color-accent-primary);
+	filter: drop-shadow(0 0 1px var(--color-background-base));
 }

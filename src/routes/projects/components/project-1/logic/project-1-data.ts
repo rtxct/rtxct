@@ -1,6 +1,13 @@
-export const CHART_POINTS = '8,50 34,42 56,46 80,22 104,34 128,16 150,26 172,12';
+import project1Axis from '#lib/assets/project-1-axis.svg';
+import project1Chart from '#lib/assets/project-1-chart.svg';
 
-export const CHART_NODES = [
-	{ cx: 80, cy: 22 },
-	{ cx: 128, cy: 16 }
-] as const;
+export interface Project1Layer {
+	id: 'axis' | 'accent';
+	tone: 'axis' | 'accent';
+	url: string;
+}
+
+export const PROJECT_1_LAYERS: readonly Project1Layer[] = [
+	{ id: 'axis', tone: 'axis', url: project1Axis },
+	{ id: 'accent', tone: 'accent', url: project1Chart }
+];

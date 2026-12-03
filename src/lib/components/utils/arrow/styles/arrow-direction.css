@@ -1,6 +1,20 @@
 .ui-arrow {
+	position: relative;
 	display: block;
 	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-arrow-line {
+	position: absolute;
+	inset: 0;
+	display: block;
+	background-color: currentColor;
+	-webkit-mask: var(--arrow-url) no-repeat center / contain;
+	mask: var(--arrow-url) no-repeat center / contain;
+}
+
+.ui-arrow-second {
+	transform: translateY(29.1667%);
 }
 
 .ui-arrow-down {

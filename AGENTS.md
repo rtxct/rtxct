@@ -65,8 +65,19 @@ Always use **`yarn`** — **never `npm`**.
     ├── app.html                        # HTML shell, font-face, --font-primary, full viewport & base bg
     ├── lib/
     │   ├── assets/
+    │   │   ├── chevron.svg             # Reusable single chevron (`24x24`, stacked for double arrow)
+    │   │   ├── close.svg               # Clear/close (`X`) icon (`24x24`)
     │   │   ├── favicon.svg             # App icon (`<>` chevrons)
-    │   │   └── logo.svg                # Brand SVG logo (viewBox="0 0 385 130", stroke="currentColor")
+    │   │   ├── logo.svg                # Brand SVG logo (viewBox="0 0 385 130", stroke="currentColor")
+    │   │   ├── moon.svg                # Dark theme moon icon (`24x24`)
+    │   │   ├── project-1-axis.svg      # Project 1 telemetry chart axis layer (`180x68`)
+    │   │   ├── project-1-chart.svg     # Project 1 telemetry chart accent line/nodes (`180x68`)
+    │   │   ├── project-4-dots-accent.svg # Project 4 particle grid accent center dots (`180x68`)
+    │   │   ├── project-4-dots-muted.svg  # Project 4 particle grid outer muted dots (`180x68`)
+    │   │   ├── project-8-cursor.svg    # Project 8 cursor pointer layer (`180x68`)
+    │   │   ├── project-8-trail.svg     # Project 8 dashed cursor trail layer (`180x68`)
+    │   │   ├── search.svg              # Search magnifier icon (`24x24`)
+    │   │   └── sun.svg                 # Light theme sun icon (`24x24`)
     │   ├── components/
     │   │   ├── body/
     │   │   │   ├── item/
@@ -81,10 +92,6 @@ Always use **`yarn`** — **never `npm`**.
     │   │   │   ├── cursor.svelte           # Custom animated "Bibata" SVG cursor
     │   │   │   ├── logic/                  # cursor-geometry.ts, cursor-engine.ts
     │   │   │   └── styles/                 # cursor-hiding.css, cursor-canvas.css
-    │   │   ├── effect/
-    │   │   │   ├── effect.svelte           # Global ambient dot-grid particle canvas
-    │   │   │   ├── logic/                  # effect-grid.ts, effect-palette.ts, effect-renderer.ts
-    │   │   │   └── styles/effect-canvas.css
     │   │   ├── footer/
     │   │   │   ├── footer.svelte           # Global centered copyright footer (+ mobile Internals)
     │   │   │   ├── logic/footer-year.ts
@@ -100,13 +107,18 @@ Always use **`yarn`** — **never `npm`**.
     │   │       ├── filter/                 # filter.svelte + logic/filter-helpers.ts + styles/
     │   │       ├── input/                  # input.svelte (`kind: 'input' | 'message'`) + logic/ + styles/
     │   │       └── selector/               # selector.svelte + logic/ + styles/
+    │   ├── effects/
+    │   │   ├── grid/
+    │   │   │   ├── grid.svelte             # Global ambient dot-grid particle canvas
+    │   │   │   ├── logic/                  # grid.ts, grid-palette.ts, grid-renderer.ts
+    │   │   │   └── styles/grid-canvas.css
+    │   │   └── typing.svelte.ts            # Module-level per-slide live typewriter state & rAF ticker
     │   ├── locales/
     │   │   ├── en_US.locale.json       # English (US) translations
     │   │   └── pt_BR.locale.json       # Portuguese (BR) translations
     │   ├── themes/
     │   │   ├── dark.theme.json         # Dark theme palette
     │   │   └── light.theme.json        # Light theme palette
-    │   ├── home-typing.svelte.ts       # Module-level per-slide live typewriter state & rAF ticker
     │   ├── i18n.svelte.ts              # Reactive i18n state (`i18n.lang`, `i18n.t`, `i18n.locales`, `i18n.init()`)
     │   └── theme.svelte.ts             # Reactive theme state (`theme.mode`, `theme.modes`, `theme.toggle()`, `theme.init()`)
     └── routes/
@@ -200,16 +212,16 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - `src/lib/components/header/selectors/selectors.svelte` groups both theme and language `<Selector>` instances inside `data-theme-immediate` with `scope: 'desktop' | 'mobile'` (`logic/selector-options.ts`, `styles/selectors.css`).
 - `src/lib/components/header/navbar/navbar.svelte` (`logic/`: `scroll-state.ts`, `mobile-drawer.ts`, `menu-state.ts`; `styles/`: `header-shell.css`, `internals-button.css`, `mobile-drawer.css`) pins sticky desktop/tablet (`>= 768px`) and mobile (`< 768px`) bars (`position: sticky; top: 0; z-index: 100;`, `.scrolled` `68%` `--color-background-base` + `blur(6px)`), composing `<Logo />`, `<NavLinks />`, `<Selectors />`, inline `Internals`, and `<Arrow />`. All visible text and `aria-label` strings come from `i18n.t.navbar`.
 
-### 4.6 Reusable Body Item, Project Wrapper & Home Carousel (`src/lib/components/body/*`, `src/lib/home-typing.svelte.ts`, `src/routes/+page.svelte`)
+### 4.6 Reusable Body Item, Project Wrapper & Home Carousel (`src/lib/components/body/*`, `src/lib/effects/typing.svelte.ts`, `src/routes/+page.svelte`)
 
 - `src/lib/components/body/item/item.svelte` (`logic/item-intro.ts`, `styles/`: `item-frame.css`, `item-compact.css`, `item-animations.css`) draws L-shaped `--color-text-primary` corner borders around `.body-item-content` with `compact?: boolean` grid support, delayed post-load intro fade-in, and diagonal outward hover motion.
 - `src/lib/components/body/project/project.svelte` (`logic/project-types.ts`, `styles/`: `project-card.css`, `project-preview.css`, `project-content.css`) wraps `<Item compact>` around a reusable card surface accepting `title`, `category`, `description`, `tags`, optional `preview` / `titleAccessory` snippets, and `showRule` / `ruleTone`.
-- `src/lib/home-typing.svelte.ts` manages per-slide live typewriter state keyed by `slide.id` at module scope in a single `requestAnimationFrame` loop.
+- `src/lib/effects/typing.svelte.ts` manages per-slide live typewriter state keyed by `slide.id` at module scope in a single `requestAnimationFrame` loop.
 - `src/routes/+page.svelte` (modularized with `src/routes/logic/` `home-carousel.ts` + `home-keyboard.ts` and `src/routes/styles/` `home-stage.css`, `home-slide.css`, `home-arrows.css`, `home-dots.css`) composes `<Item>`, layout-locked live typing, Skip button, `<Arrow direction="left" | "right" />`, and bottom pagination dots across desktop, tablet, and compressed portrait mobile breakpoints.
 
-### 4.7 Global Particle Background Effect (`src/lib/components/effect/effect.svelte`)
+### 4.7 Global Particle Background Effect (`src/lib/effects/grid/grid.svelte`)
 
-- Modularized with `logic/` (`effect-grid.ts`, `effect-palette.ts`, `effect-renderer.ts`) and `styles/effect-canvas.css`.
+- Modularized with `logic/` (`grid.ts`, `grid-palette.ts`, `grid-renderer.ts`) and `styles/grid-canvas.css`.
 - Rendered globally in `src/routes/+layout.svelte` (`<Effect />`) on an `aria-hidden`, `pointer-events: none` HiDPI `<canvas class="effect-canvas">` at `z-index: -1` (layered above `div[data-theme-wave]` at `z-index: -2` and behind foreground page content and `<Cursor />`), disabled under `prefers-reduced-motion: reduce`.
 - Renders a viewport-centered dot grid (`GRID_SPACING = 76px`, `4px`–`10px` local sinusoidal wander), shrinking dots near the pointer (`0.32x` radius / `0.35x` alpha inside `110px`–`170px` `circleRadius`) with an asymmetric `~1.78x` outer halo, synced dynamically to `--color-*` variables via `MutationObserver`.
 
@@ -245,8 +257,8 @@ Always prefer `#lib/...` when importing from `src/lib/`.
    - Never hardcode user-facing copy, button labels, `aria-label`, or `title` text in components.
    - Add strings to **both** `src/lib/locales/en_US.locale.json` and `src/lib/locales/pt_BR.locale.json` structured by component/page name (e.g., `"navbar": { ... }`) and access them via `i18n.t`.
 4. **Reuse assets from `#lib/assets/`**:
-   - Import SVGs directly from `#lib/assets/...` instead of copying `<svg>` markup inline.
-   - For monochrome SVGs using `stroke="currentColor"` (such as `logo.svg`), render with CSS `mask` + `background-color: currentColor` rather than `{@html ...}` (which triggers `svelte/no-at-html-tags`) or `<img>` (which ignores parent CSS `color`).
+   - Store all static SVG icons and artwork as `.svg` files in `src/lib/assets/` (with explicit `width` and `height` matching `viewBox`) and import them via `#lib/assets/...` instead of authoring inline `<svg>` markup in `.svelte` templates (the only exception is the real-time procedural `<svg class="cursor-canvas">` in `cursor.svelte`).
+   - For theme-colored SVGs (`currentColor` or `var(--color-*)`), render with CSS `mask` + `background-color` (layering stacked `<span>` elements when multiple theme tones are needed) rather than `{@html ...}` (which triggers `svelte/no-at-html-tags`) or `<img>` (which ignores parent CSS `color`).
 5. **Svelte 5 & SvelteKit 3 strictness**:
    - Runes mode is forced on all workspace files (`$state`, `$derived`, `$effect`, `$props`).
    - Use `$app/state` (`page`), not legacy `$app/stores`.

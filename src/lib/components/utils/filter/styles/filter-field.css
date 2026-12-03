@@ -15,7 +15,13 @@
 }
 
 .filter-icon {
+	display: block;
+	width: 1rem;
+	height: 1rem;
 	color: var(--color-text-muted);
+	background-color: currentColor;
+	-webkit-mask: var(--icon-url) no-repeat center / contain;
+	mask: var(--icon-url) no-repeat center / contain;
 	transition: color 0.2s ease;
 }
 

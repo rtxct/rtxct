@@ -1,2 +1,13 @@
-export const TRAIL_PATH = 'M28 50 Q 64 18 106 34';
-export const CURSOR_POINTS = '114,22 132,36 121,39 116,49';
+import project8Cursor from '#lib/assets/project-8-cursor.svg';
+import project8Trail from '#lib/assets/project-8-trail.svg';
+
+export interface Project8Layer {
+	id: 'trail' | 'cursor';
+	tone: 'trail' | 'cursor';
+	url: string;
+}
+
+export const PROJECT_8_LAYERS: readonly Project8Layer[] = [
+	{ id: 'trail', tone: 'trail', url: project8Trail },
+	{ id: 'cursor', tone: 'cursor', url: project8Cursor }
+];
