@@ -1,0 +1,7 @@
+.page-transition-stage.is-transitioning {
+	will-change: opacity;
+}
+
+.page-transition-stage.is-leaving {
+	pointer-events: none;
+}

@@ -110,10 +110,10 @@ Always use **`yarn`** — **never `npm`**.
     │   ├── i18n.svelte.ts              # Reactive i18n state (`i18n.lang`, `i18n.t`, `i18n.locales`, `i18n.init()`)
     │   └── theme.svelte.ts             # Reactive theme state (`theme.mode`, `theme.modes`, `theme.toggle()`, `theme.init()`)
     └── routes/
-        ├── +layout.svelte              # Root layout importing logic/app-init.ts + styles/app-shell.css
+        ├── +layout.svelte              # Root layout importing logic/{app-init,page-transition}.ts + styles/{app-shell,page-transition}.css
         ├── +page.svelte                # Home route (`/`) importing logic/ + styles/
-        ├── logic/                      # app-init.ts, home-carousel.ts, home-keyboard.ts
-        ├── styles/                     # app-shell.css, home-stage.css, home-slide.css, home-arrows.css, home-dots.css
+        ├── logic/                      # app-init.ts, page-transition.ts, home-carousel.ts, home-keyboard.ts
+        ├── styles/                     # app-shell.css, page-transition.css, home-stage.css, home-slide.css, home-arrows.css, home-dots.css
         ├── projects/
         │   ├── +page.svelte            # Projects route (`/projects`)
         │   ├── logic/                  # projects-registry.ts, projects-filter.ts
@@ -143,7 +143,7 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - `src/app.html` loads `JetBrains Mono Nerd Font` from `/fonts/JetBrainsMonoNerdFont-Regular.ttf`, binds `--font-primary`, and maps Bootstrap's global variables (`--bs-font-sans-serif`, `--bs-font-monospace`, `--bs-body-font-family`, `--bs-body-bg`, `--bs-body-color`, `--bs-border-color`, `--bs-link-color`, `--bs-link-hover-color`) to `--font-primary` and our `--color-*` theme variables.
 - `html { min-height: 100dvh; background-color: var(--color-background-base); }` ensures the root `<html>` element always spans the full viewport height even on short or empty pages (preventing `:global(*) { cursor: none !important; }` from revealing the OS cursor below short content) and holds the base background behind `body`.
 - `html body { background-color: transparent; }` overrides Bootstrap's `body` background so a live `div[data-theme-wave]` overlay (`position: fixed; inset: 0; z-index: -2; pointer-events: none;`) and `<Effect />` canvas (`z-index: -1`) can animate between `html`'s background and the foreground content (`color: var(--color-text-primary); transition: color 0.3s ease;`, disabled under `prefers-reduced-motion: reduce`).
-- `src/routes/+layout.svelte` imports `bootstrap/dist/css/bootstrap.min.css` (CSS only; no Bootstrap JS so SSR stays safe and Svelte 5 `$state` controls interactivity), initializes both theme and i18n on mount (`theme.init()`, `i18n.init()`), sets the favicon, renders `<Effect />` and `<Cursor />` globally, and wraps `<Navbar />`, a flex-growing `.app-content` slot for `{@render children()}`, and `<Footer />` inside a full-height flex shell (`.app-shell { min-height: 100dvh; }`).
+- `src/routes/+layout.svelte` imports `bootstrap/dist/css/bootstrap.min.css` (CSS only; no Bootstrap JS so SSR stays safe and Svelte 5 `$state` controls interactivity), initializes both theme and i18n on mount (`theme.init()`, `i18n.init()`), sets the favicon, renders `<Effect />` and `<Cursor />` globally, wraps `<Navbar />`, a flex-growing `.app-content.page-transition-stage` slot for `{@render children()}`, and `<Footer />` inside a full-height flex shell (`.app-shell { min-height: 100dvh; }`), and runs a sequential Web Animations API fade-out (`140ms`) / fade-in (`180ms`) transition via `onNavigate` (`logic/page-transition.ts`, `styles/page-transition.css`, instant under `prefers-reduced-motion: reduce`) while keeping global chrome persistent.
 
 ### 4.2 Theming (`src/lib/theme.svelte.ts` & `src/lib/themes/*.theme.json`)
 
