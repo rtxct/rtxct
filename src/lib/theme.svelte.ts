@@ -1,12 +1,21 @@
-import darkTheme from './themes/dark.theme.json';
-import lightTheme from './themes/light.theme.json';
+type ThemeColorNode = string | { [key: string]: ThemeColorNode };
 
-const themes = {
-	dark: darkTheme,
-	light: lightTheme
-};
+interface ThemeColors {
+	background: {
+		base: string;
+		[key: string]: ThemeColorNode;
+	};
+	[group: string]: ThemeColorNode;
+}
 
-export type ThemeMode = keyof typeof themes;
+interface ThemeDefinition {
+	mode: string;
+	colors: ThemeColors;
+}
+
+export type ThemeMode = string;
+
+export const DEFAULT_THEME_MODE: ThemeMode = 'sepia';
 
 export interface ThemeTransitionOrigin {
 	x: number;
@@ -21,7 +30,35 @@ interface ActiveThemeTransition {
 	immediateEls: HTMLElement[];
 }
 
-let mode = $state<ThemeMode>('dark');
+const themeModules = import.meta.glob<{ default: ThemeDefinition }>('./themes/*.theme.json', {
+	eager: true
+});
+
+const themes: Record<string, ThemeDefinition> = {};
+for (const mod of Object.values(themeModules)) {
+	const definition = mod.default;
+	if (definition && typeof definition.mode === 'string' && definition.mode.length > 0) {
+		themes[definition.mode] = definition;
+	}
+}
+
+const orderedModes: ThemeMode[] = Object.keys(themes).sort((a, b) => {
+	if (a === DEFAULT_THEME_MODE) return -1;
+	if (b === DEFAULT_THEME_MODE) return 1;
+	return a.localeCompare(b);
+});
+
+export function isThemeMode(value: string | null | undefined): value is ThemeMode {
+	return typeof value === 'string' && Object.prototype.hasOwnProperty.call(themes, value);
+}
+
+function resolveDefaultMode(): ThemeMode {
+	return isThemeMode(DEFAULT_THEME_MODE)
+		? DEFAULT_THEME_MODE
+		: (orderedModes[0] ?? DEFAULT_THEME_MODE);
+}
+
+let mode = $state<ThemeMode>(resolveDefaultMode());
 let activeTransition: ActiveThemeTransition | null = null;
 
 function cancelActiveTransition() {
@@ -30,8 +67,11 @@ function cancelActiveTransition() {
 	if (activeTransition.colorTimer !== undefined) {
 		window.clearTimeout(activeTransition.colorTimer);
 	}
-	for (const el of activeTransition.immediateEls) {
-		clearCssVars(themes[activeTransition.targetMode].colors, el);
+	const targetTheme = themes[activeTransition.targetMode];
+	if (targetTheme) {
+		for (const el of activeTransition.immediateEls) {
+			clearCssVars(targetTheme.colors, el);
+		}
 	}
 	activeTransition.animation.cancel();
 	activeTransition.waveEl.remove();
@@ -39,7 +79,7 @@ function cancelActiveTransition() {
 }
 
 function applyCssVars(
-	colors: Record<string, object> | string,
+	colors: Record<string, ThemeColorNode>,
 	prefix = '--color',
 	skipBaseBackground = false,
 	target?: HTMLElement
@@ -56,15 +96,15 @@ function applyCssVars(
 		const varName = `${prefix}-${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`;
 
 		if (typeof value === 'object' && value !== null) {
-			applyCssVars(value as Record<string, object>, varName, skipBaseBackground, target);
+			applyCssVars(value, varName, skipBaseBackground, target);
 		} else {
-			root.style.setProperty(varName, String(value));
+			root.style.setProperty(varName, value);
 		}
 	}
 }
 
 function clearCssVars(
-	colors: Record<string, object> | string,
+	colors: Record<string, ThemeColorNode>,
 	target: HTMLElement,
 	prefix = '--color'
 ) {
@@ -72,7 +112,7 @@ function clearCssVars(
 		const varName = `${prefix}-${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`;
 
 		if (typeof value === 'object' && value !== null) {
-			clearCssVars(value as Record<string, object>, target, varName);
+			clearCssVars(value, target, varName);
 		} else {
 			target.style.removeProperty(varName);
 		}
@@ -85,6 +125,8 @@ export const theme = {
 	},
 
 	set mode(value: ThemeMode) {
+		if (!isThemeMode(value)) return;
+
 		cancelActiveTransition();
 		mode = value;
 
@@ -95,11 +137,11 @@ export const theme = {
 	},
 
 	get modes(): ThemeMode[] {
-		return Object.keys(themes) as ThemeMode[];
+		return [...orderedModes];
 	},
 
 	setMode(value: ThemeMode, origin?: ThemeTransitionOrigin): void {
-		if (value === mode) return;
+		if (!isThemeMode(value) || value === mode) return;
 
 		if (
 			typeof document === 'undefined' ||
@@ -112,7 +154,7 @@ export const theme = {
 		}
 
 		const root = document.documentElement;
-		const fallbackBg = themes[mode].colors.background.base;
+		const fallbackBg = themes[mode]?.colors.background.base ?? themes[value].colors.background.base;
 		const currentBaseBg =
 			activeTransition !== null
 				? root.style.getPropertyValue('--color-background-base') || fallbackBg
@@ -191,16 +233,10 @@ export const theme = {
 			});
 	},
 
-	toggle() {
-		this.mode = mode === 'dark' ? 'light' : 'dark';
-	},
-
 	init() {
 		if (typeof window === 'undefined') return;
 
-		const saved = localStorage.getItem('theme') as ThemeMode | null;
-		const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-		this.mode = saved ?? (prefersDark ? 'dark' : 'light');
+		const saved = localStorage.getItem('theme');
+		this.mode = isThemeMode(saved) ? saved : resolveDefaultMode();
 	}
 };

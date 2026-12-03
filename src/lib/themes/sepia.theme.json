@@ -1,0 +1,32 @@
+{
+  "mode": "sepia",
+  "colors": {
+    "background": {
+      "surface": "#F8EEDB",
+      "base": "#F2E3C6",
+      "recessed": "#E6D2AE",
+      "elevated": "#DFC79F",
+      "overlay": "#D4B88B"
+    },
+    "border": {
+      "faint": "#E2CEAA",
+      "subtle": "#CBB389",
+      "strong": "#A88E63"
+    },
+    "text": {
+      "primary": "#2E1F10",
+      "secondary": "#593E23",
+      "muted": "#8C6B48",
+      "disabled": "#B59A79",
+      "onAccent": "#F8EEDB"
+    },
+    "accent": {
+      "primary": "#7A491E",
+      "hover": "#5C3513",
+      "emphasis": "#47270C",
+      "muted": "#A67749",
+      "tint": "rgba(122, 73, 30, 0.10)",
+      "tintStrong": "rgba(122, 73, 30, 0.18)"
+    }
+  }
+}

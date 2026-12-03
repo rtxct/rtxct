@@ -6,6 +6,7 @@
 		"contact": "Contact",
 		"internals": "Internals",
 		"themes": {
+			"sepia": "Sepia",
 			"dark": "Dark",
 			"light": "Light"
 		},

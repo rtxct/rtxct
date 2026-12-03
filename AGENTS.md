@@ -70,6 +70,7 @@ Always use **`yarn`** — **never `npm`**.
     │   │   ├── favicon.svg             # App icon (`<>` chevrons)
     │   │   ├── logo.svg                # Brand SVG logo (viewBox="0 0 385 130", stroke="currentColor")
     │   │   ├── moon.svg                # Dark theme moon icon (`24x24`)
+    │   │   ├── palette.svg             # Generic fallback theme icon (`24x24`)
     │   │   ├── project-1-axis.svg      # Project 1 telemetry chart axis layer (`180x68`)
     │   │   ├── project-1-chart.svg     # Project 1 telemetry chart accent line/nodes (`180x68`)
     │   │   ├── project-4-dots-accent.svg # Project 4 particle grid accent center dots (`180x68`)
@@ -77,6 +78,7 @@ Always use **`yarn`** — **never `npm`**.
     │   │   ├── project-8-cursor.svg    # Project 8 cursor pointer layer (`180x68`)
     │   │   ├── project-8-trail.svg     # Project 8 dashed cursor trail layer (`180x68`)
     │   │   ├── search.svg              # Search magnifier icon (`24x24`)
+    │   │   ├── sepia.svg               # Sepia theme open-book icon (`24x24`)
     │   │   └── sun.svg                 # Light theme sun icon (`24x24`)
     │   ├── components/
     │   │   ├── body/
@@ -118,9 +120,10 @@ Always use **`yarn`** — **never `npm`**.
     │   │   └── pt_BR.locale.json       # Portuguese (BR) translations
     │   ├── themes/
     │   │   ├── dark.theme.json         # Dark theme palette
-    │   │   └── light.theme.json        # Light theme palette
+    │   │   ├── light.theme.json        # Light theme palette
+    │   │   └── sepia.theme.json        # Sepia theme palette (default)
     │   ├── i18n.svelte.ts              # Reactive i18n state (`i18n.lang`, `i18n.t`, `i18n.locales`, `i18n.init()`)
-    │   └── theme.svelte.ts             # Reactive theme state (`theme.mode`, `theme.modes`, `theme.toggle()`, `theme.init()`)
+    │   └── theme.svelte.ts             # Reactive theme state (glob-loaded themes, `DEFAULT_THEME_MODE = 'sepia'`, `isThemeMode()`, `theme.setMode()`, `theme.init()`)
     └── routes/
         ├── +layout.svelte              # Root layout importing logic/{app-init,page-transition}.ts + styles/{app-shell,page-transition}.css
         ├── +page.svelte                # Home route (`/`) importing logic/ + styles/
@@ -161,25 +164,14 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 
 ### 4.2 Theming (`src/lib/theme.svelte.ts` & `src/lib/themes/*.theme.json`)
 
-- Uses Svelte 5 `$state<ThemeMode>('dark')` where `export type ThemeMode = keyof typeof themes` (`'dark' | 'light'`).
-- `theme.init()` runs in the browser, reading `localStorage.getItem('theme')` or falling back to `window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'`.
-- `theme.modes` exposes `Object.keys(themes) as ThemeMode[]` for building selector menus.
-- Setting `theme.mode` (or calling `theme.toggle()`) cancels any active wave transition, calls `applyCssVars(themes[value].colors)`, and persists the selection to `localStorage`.
-- `theme.setMode(value, origin?)` animates theme switches **asynchronously** without blocking DOM updates, live typing (`home-typing.svelte.ts`), or the custom cursor: it preserves the previous `--color-background-base` on `<html>`, immediately scopes target `--color-*` variables onto any `[data-theme-immediate]` elements (`applyCssVars(..., el)` at `0ms`) so controls near the wave origin update in sync with the wave without waiting for the global swap, appends an `aria-hidden` `div[data-theme-wave]` (`z-index: -2`) painted with the target `background.base`, animates `clipPath` via the Web Animations API (`Element.prototype.animate`) from `origin` to the farthest viewport corner (`900ms`, `cubic-bezier(0.4, 0, 0.2, 1)`), updates all non-base foreground/surface/accent CSS variables on `:root` after `200ms` (`skipBaseBackground = true`), and commits `--color-background-base`, clears inline overrides from `[data-theme-immediate]` (`clearCssVars`), and removes the wave element on `animation.finished` (handling rapid consecutive switches via `cancelActiveTransition()` and falling back cleanly to instant `theme.mode = value` when unsupported or under `prefers-reduced-motion: reduce`).
-- `applyCssVars()` recursively flattens JSON keys from `colors` into `--color-<group>-<kebab-case-key>` properties on `document.documentElement.style`:
-
-| CSS Variable | Dark Value (`dark.theme.json`) | Light Value (`light.theme.json`) |
-| --- | --- | --- |
-| `--color-background-base` | `#0A0C0A` | `#F7F9F7` |
-| `--color-background-surface` | `#111511` | `#FFFFFF` |
-| `--color-background-recessed` | `#000000` | `#EDF1ED` |
-| `--color-border-subtle` | `#1F291F` | `#D3DDD3` |
-| `--color-text-primary` | `#E4E8E4` | `#111411` |
-| `--color-text-secondary` | `#94A194` | `#4F5B4F` |
-| `--color-text-on-accent` | `#000000` | `#FFFFFF` |
-| `--color-accent-primary` | `#00FF41` | `#007A1F` |
-| `--color-accent-emphasis` | `#008F11` | `#004D13` |
-| `--color-accent-tint` | `rgba(0, 255, 65, 0.10)` | `rgba(0, 122, 31, 0.08)` |
+- Automatically discovers and registers all `./themes/*.theme.json` files at build/module load time via Vite `import.meta.glob<{ default: ThemeDefinition }>('./themes/*.theme.json', { eager: true })`, keyed by each JSON's `mode` property (`export type ThemeMode = string`).
+- Sets `DEFAULT_THEME_MODE = 'sepia'` and uses Svelte 5 `$state<ThemeMode>(resolveDefaultMode())` so new sessions start in Sepia mode (`sepia.theme.json`).
+- Exposes `isThemeMode()` to validate persisted/external theme identifiers safely before applying variables.
+- `theme.init()` runs in the browser, reading `localStorage.getItem('theme')` and restoring it only when `isThemeMode(saved)` is true, otherwise falling back to `resolveDefaultMode()` (`'sepia'`).
+- `theme.modes` exposes `[...orderedModes]` (`sepia` first, remaining registered themes sorted alphabetically) for building selector menus; `selector-options.ts` maps `THEME_ICONS` (`palette.svg` fallback) and `formatFallbackThemeLabel()` for arbitrary future themes.
+- Setting `theme.mode` cancels any active wave transition, calls `applyCssVars(themes[value].colors)`, and persists the selection to `localStorage`.
+- `theme.setMode(value, origin?)` animates theme switches **asynchronously** without blocking DOM updates, live typing (`effects/typing.svelte.ts`), or the custom cursor: it preserves the previous `--color-background-base` on `<html>`, immediately scopes target `--color-*` variables onto any `[data-theme-immediate]` elements (`applyCssVars(..., el)` at `0ms`) so controls near the wave origin update in sync with the wave without waiting for the global swap, appends an `aria-hidden` `div[data-theme-wave]` (`z-index: -2`) painted with the target `background.base`, animates `clipPath` via the Web Animations API (`Element.prototype.animate`) from `origin` to the farthest viewport corner (`900ms`, `cubic-bezier(0.4, 0, 0.2, 1)`), updates all non-base foreground/surface/accent CSS variables on `:root` after `200ms` (`skipBaseBackground = true`), and commits `--color-background-base`, clears inline overrides from `[data-theme-immediate]` (`clearCssVars`), and removes the wave element on `animation.finished` (handling rapid consecutive switches via `cancelActiveTransition()` and falling back cleanly to instant `theme.mode = value` when unsupported or under `prefers-reduced-motion: reduce`).
+- `applyCssVars()` recursively flattens JSON keys from `colors` into `--color-<group>-<kebab-case-key>` properties on `document.documentElement.style` (e.g., `background.base` -> `--color-background-base`, `accent.tintStrong` -> `--color-accent-tint-strong`), supporting all tokens across `dark.theme.json`, `light.theme.json`, and `sepia.theme.json`.
 
 ### 4.3 Localization (`src/lib/i18n.svelte.ts` & `src/lib/locales/*.locale.json`)
 

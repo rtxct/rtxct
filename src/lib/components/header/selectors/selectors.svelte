@@ -1,6 +1,4 @@
 <script lang="ts">
-	import moonIcon from '#lib/assets/moon.svg';
-	import sunIcon from '#lib/assets/sun.svg';
 	import type {
 		SelectorOption,
 		SelectorOrigin
@@ -12,6 +10,7 @@
 		buildLocaleOptions,
 		buildThemeOptions,
 		getMenuKey,
+		getThemeIconUrl,
 		type SelectorMenuKey,
 		type SelectorScope
 	} from './logic/selector-options.ts';
@@ -37,7 +36,7 @@
 		class="selector-theme-icon"
 		style:width={`${size}px`}
 		style:height={`${size}px`}
-		style:--icon-url={`url("${mode === 'dark' ? moonIcon : sunIcon}")`}
+		style:--icon-url={`url("${getThemeIconUrl(mode)}")`}
 		aria-hidden="true"
 	></span>
 {/snippet}
