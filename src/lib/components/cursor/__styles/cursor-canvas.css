@@ -1,0 +1,53 @@
+.cursor-canvas {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	pointer-events: none;
+	z-index: 9999;
+	opacity: 1;
+	transition: opacity 0.18s ease;
+}
+
+html.is-orb-scrolling .cursor-canvas {
+	opacity: 0;
+}
+
+.fill-start {
+	stop-color: var(--color-text-primary);
+}
+
+.fill-end {
+	stop-color: color-mix(in srgb, var(--color-text-primary) 82%, var(--color-text-secondary));
+}
+
+.hover-fill-start {
+	stop-color: var(--color-text-primary);
+}
+
+.hover-fill-end {
+	stop-color: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-accent-primary));
+}
+
+.bibata-cursor {
+	fill: url(#bibata-ice-fill);
+	stroke: var(--color-background-base);
+	stroke-width: 2.15;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+	filter: drop-shadow(
+		0 3px 6px color-mix(in srgb, var(--color-background-recessed) 45%, transparent)
+	);
+	transition: stroke 0.15s ease;
+}
+
+.bibata-cursor.is-hovering {
+	fill: url(#bibata-ice-hover);
+	stroke: var(--color-text-on-accent);
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+	.cursor-canvas {
+		display: none;
+	}
+}

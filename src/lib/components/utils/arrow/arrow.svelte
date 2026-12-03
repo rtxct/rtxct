@@ -1,8 +1,8 @@
 <script lang="ts">
 	import chevronIcon from '#lib/assets/chevron.svg';
-	import type { ArrowDirection } from './logic/arrow-types.ts';
-	import './styles/arrow-direction.css';
-	import './styles/arrow-cascade.css';
+	import type { ArrowDirection } from './__logic/arrow-types.ts';
+	import './__styles/arrow-direction.css';
+	import './__styles/arrow-cascade.css';
 
 	interface Props {
 		direction: ArrowDirection;

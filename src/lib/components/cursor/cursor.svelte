@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { startCursorAnimation } from './logic/cursor-engine.ts';
-	import './styles/cursor-hiding.css';
-	import './styles/cursor-canvas.css';
+	import { startCursorAnimation } from './__logic/cursor-engine.ts';
+	import './__styles/cursor-hiding.css';
+	import './__styles/cursor-canvas.css';
 
 	let pathD = $state('');
 	let isHovering = $state(false);

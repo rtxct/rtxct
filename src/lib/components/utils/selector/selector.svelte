@@ -1,36 +1,61 @@
 <script lang="ts" module>
-	export type { SelectorOption, SelectorOrigin } from './logic/selector-types.ts';
+	export type {
+		SelectorMenuAlign,
+		SelectorOption,
+		SelectorOrigin
+	} from './__logic/selector-types.ts';
 </script>
 
 <script lang="ts" generics="T extends string">
 	import type { Snippet } from 'svelte';
-	import type { SelectorOption, SelectorOrigin } from './logic/selector-types.ts';
-	import { getTriggerCenter, isOutsideContainer } from './logic/selector-position.ts';
-	import './styles/selector-trigger.css';
-	import './styles/selector-menu.css';
+	import type {
+		SelectorMenuAlign,
+		SelectorOption,
+		SelectorOrigin
+	} from './__logic/selector-types.ts';
+	import { getTriggerCenter, isOutsideContainer } from './__logic/selector-position.ts';
+	import './__styles/selector-trigger.css';
+	import './__styles/selector-menu.css';
 
 	interface Props {
 		options: readonly SelectorOption<T>[];
-		value: T;
+		value?: T;
 		onSelect: (value: T, origin?: SelectorOrigin) => void;
 		open?: boolean;
 		onToggle?: (nextOpen: boolean) => void;
+		showAllOptions?: boolean;
+		align?: SelectorMenuAlign;
 		ariaLabel: string;
 		title?: string;
 		trigger?: Snippet<[SelectorOption<T>]>;
 		option?: Snippet<[SelectorOption<T>]>;
 	}
 
-	let { options, value, onSelect, open, onToggle, ariaLabel, title, trigger, option }: Props =
-		$props();
+	let {
+		options,
+		value,
+		onSelect,
+		open,
+		onToggle,
+		showAllOptions = false,
+		align = 'center',
+		ariaLabel,
+		title,
+		trigger,
+		option
+	}: Props = $props();
 
 	let internalOpen = $state(false);
 	let containerEl = $state<HTMLDivElement>();
 	let triggerEl = $state<HTMLButtonElement>();
 
 	const isOpen = $derived(open ?? internalOpen);
-	const currentOption = $derived(options.find((item) => item.value === value) ?? options[0]);
-	const availableOptions = $derived(options.filter((item) => item.value !== value));
+	const currentOption = $derived(
+		value === undefined ? options[0] : (options.find((item) => item.value === value) ?? options[0])
+	);
+	const availableOptions = $derived(
+		showAllOptions || value === undefined ? options : options.filter((item) => item.value !== value)
+	);
 
 	function setOpen(next: boolean): void {
 		if (open === undefined) {
@@ -83,7 +108,13 @@
 		{/if}
 	</button>
 
-	<div class="dropdown-menu selector-menu" class:show={isOpen} role="menu" aria-label={ariaLabel}>
+	<div
+		class="dropdown-menu selector-menu"
+		class:show={isOpen}
+		class:selector-menu-end={align === 'end'}
+		role="menu"
+		aria-label={ariaLabel}
+	>
 		{#each availableOptions as item (item.value)}
 			<button
 				type="button"

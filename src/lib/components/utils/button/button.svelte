@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { ButtonType, ButtonVariant } from './logic/button-types.ts';
-	import './styles/button-base.css';
-	import './styles/button-variants.css';
+	import type { ButtonType, ButtonVariant } from './__logic/button-types.ts';
+	import './__styles/button-base.css';
+	import './__styles/button-variants.css';
 
 	interface Props {
 		children?: Snippet;

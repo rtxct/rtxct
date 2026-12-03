@@ -6,13 +6,13 @@
 	import Logo from '../logo/logo.svelte';
 	import NavLinks from '../nav-links/nav-links.svelte';
 	import Selectors from '../selectors/selectors.svelte';
-	import type { SelectorMenuKey } from '../selectors/logic/selector-options.ts';
-	import { resolveNextMenu } from './logic/menu-state.ts';
-	import { getDrawerDuration, isMobileSelectorMenu } from './logic/mobile-drawer.ts';
-	import { isNavbarScrolled } from './logic/scroll-state.ts';
-	import './styles/header-shell.css';
-	import './styles/internals-button.css';
-	import './styles/mobile-drawer.css';
+	import type { SelectorMenuKey } from '../selectors/__logic/selector-options.ts';
+	import { resolveNextMenu } from './__logic/menu-state.ts';
+	import { getDrawerDuration, isMobileSelectorMenu } from './__logic/mobile-drawer.ts';
+	import { isNavbarScrolled } from './__logic/scroll-state.ts';
+	import './__styles/header-shell.css';
+	import './__styles/internals-button.css';
+	import './__styles/mobile-drawer.css';
 
 	let openMenu = $state<SelectorMenuKey | null>(null);
 	let mobileMenuOpen = $state(false);

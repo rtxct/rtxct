@@ -57,17 +57,35 @@
 		"owner": "rtxct",
 		"rights": "Todos os direitos reservados."
 	},
+	"scroll": {
+		"ariaLabel": "Controle de rolagem da página"
+	},
 	"projects": {
 		"filterPlaceholder": "Filtrar",
 		"filterAriaLabel": "Filtrar projetos",
 		"clearFilter": "Limpar filtro",
 		"sectionAriaLabel": "Projetos",
 		"empty": "Nenhum projeto corresponde ao filtro.",
+		"detail": {
+			"aria": {
+				"section": "Detalhes do projeto",
+				"back": "Voltar para projetos",
+				"actions": "Ações do projeto",
+				"github": "Ações do GitHub"
+			},
+			"actions": {
+				"share": "Compartilhar",
+				"copied": "Copiado",
+				"follow": "Seguir"
+			}
+		},
 		"items": {
 			"project1": {
 				"title": "ShellPulse",
 				"category": "CLI / Sistemas",
 				"description": "Profiler de terminal sem dependências para medir latência de quadros e alocação em pipelines interativos.",
+				"overview": "O ShellPulse instrumenta pipelines interativos de shell em user space sem depender de daemons externos ou alocar threads extras em segundo plano. Cada estágio de comando registra timestamps monotônicos leves que são consolidados em fatias de execução e percentis de latência direto no terminal.",
+				"details": "Desenvolvido em Rust com amostragem direta via procfs e pty, o ShellPulse isola gargalos entre processos filhos, contrapressão em buffers de pipe e custo de inicialização de subshells. Os perfis podem ser exportados em JSON determinístico ou reproduzidos em qualquer fluxo POSIX.",
 				"tags": ["Rust", "Linux", "CLI"]
 			},
 			"project2": {

@@ -1,0 +1,84 @@
+.scroll-orb {
+	position: fixed;
+	top: 0;
+	right: 1.15rem;
+	z-index: 90;
+	padding: 6px;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	touch-action: none;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.075s cubic-bezier(0, 0, 0.2, 1);
+	will-change: transform;
+}
+
+.scroll-orb.is-visible {
+	opacity: 1;
+	pointer-events: auto;
+	transition: opacity 3.20s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-orb:focus-visible {
+	outline: none;
+}
+
+.scroll-orb:focus-visible .scroll-orb-core {
+	outline: 2px solid var(--color-accent-primary);
+	outline-offset: 3px;
+}
+
+.scroll-orb-core {
+	display: block;
+	width: 1.625rem;
+	height: 1.625rem;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle at 35% 35%,
+		color-mix(in srgb, var(--color-accent-primary) 78%, var(--color-text-primary)),
+		color-mix(in srgb, var(--color-accent-emphasis) 58%, transparent)
+	);
+	box-shadow:
+		0 0 14px color-mix(in srgb, var(--color-accent-primary) 26%, transparent),
+		inset 0 0 0 1px color-mix(in srgb, var(--color-accent-primary) 35%, transparent);
+	transition:
+		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+		background 0.25s ease,
+		box-shadow 0.2s ease;
+}
+
+.scroll-orb:hover .scroll-orb-core {
+	transform: scale(1.14);
+	box-shadow:
+		0 0 18px color-mix(in srgb, var(--color-accent-primary) 42%, transparent),
+		inset 0 0 0 1px color-mix(in srgb, var(--color-accent-primary) 60%, transparent);
+}
+
+.scroll-orb:active .scroll-orb-core,
+.scroll-orb.is-dragging .scroll-orb-core {
+	transform: scale(0.9);
+}
+
+html.is-orb-scrolling {
+	user-select: none;
+}
+
+@media (max-width: 767.98px) {
+	.scroll-orb {
+		right: 0.55rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.scroll-orb,
+	.scroll-orb-core {
+		transition: none;
+	}
+
+	.scroll-orb:hover .scroll-orb-core,
+	.scroll-orb:active .scroll-orb-core,
+	.scroll-orb.is-dragging .scroll-orb-core {
+		transform: none;
+	}
+}

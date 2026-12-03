@@ -2,7 +2,7 @@
 	import type {
 		SelectorOption,
 		SelectorOrigin
-	} from '#lib/components/utils/selector/logic/selector-types.ts';
+	} from '#lib/components/utils/selector/__logic/selector-types.ts';
 	import Selector from '#lib/components/utils/selector/selector.svelte';
 	import { i18n, type LocaleCode } from '#lib/i18n.svelte.ts';
 	import { theme, type ThemeMode } from '#lib/theme.svelte.ts';
@@ -13,8 +13,8 @@
 		getThemeIconUrl,
 		type SelectorMenuKey,
 		type SelectorScope
-	} from './logic/selector-options.ts';
-	import './styles/selectors.css';
+	} from './__logic/selector-options.ts';
+	import './__styles/selectors.css';
 
 	interface Props {
 		scope?: SelectorScope;

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Item from '#lib/components/body/item/item.svelte';
-	import type { ProjectRuleTone } from './logic/project-types.ts';
-	import './styles/project-card.css';
-	import './styles/project-preview.css';
-	import './styles/project-content.css';
+	import type { ProjectRuleTone } from './__logic/project-types.ts';
+	import './__styles/project-card.css';
+	import './__styles/project-preview.css';
+	import './__styles/project-content.css';
 
 	interface Props {
 		title: string;

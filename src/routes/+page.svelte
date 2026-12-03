@@ -10,12 +10,12 @@
 		getPrevIndex,
 		getSlideTransitionDuration,
 		type SlideDirection
-	} from './logic/home-carousel.ts';
-	import { getCarouselKeyAction } from './logic/home-keyboard.ts';
-	import './styles/home-stage.css';
-	import './styles/home-slide.css';
-	import './styles/home-arrows.css';
-	import './styles/home-dots.css';
+	} from './__logic/home-carousel.ts';
+	import { getCarouselKeyAction } from './__logic/home-keyboard.ts';
+	import './__styles/home-stage.css';
+	import './__styles/home-slide.css';
+	import './__styles/home-arrows.css';
+	import './__styles/home-dots.css';
 
 	let activeIndex = $state(0);
 	let direction = $state<SlideDirection>(1);

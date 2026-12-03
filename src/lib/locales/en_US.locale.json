@@ -57,17 +57,35 @@
 		"owner": "rtxct",
 		"rights": "All rights reserved."
 	},
+	"scroll": {
+		"ariaLabel": "Page scroll control"
+	},
 	"projects": {
 		"filterPlaceholder": "Filter",
 		"filterAriaLabel": "Filter projects",
 		"clearFilter": "Clear filter",
 		"sectionAriaLabel": "Projects",
 		"empty": "No projects match your filter.",
+		"detail": {
+			"aria": {
+				"section": "Project details",
+				"back": "Back to projects",
+				"actions": "Project actions",
+				"github": "GitHub actions"
+			},
+			"actions": {
+				"share": "Share",
+				"copied": "Copied",
+				"follow": "Follow"
+			}
+		},
 		"items": {
 			"project1": {
 				"title": "ShellPulse",
 				"category": "CLI / Systems",
 				"description": "Zero-dependency terminal profiler measuring frame latency and worker allocation across interactive shell pipelines.",
+				"overview": "ShellPulse instruments interactive shell pipelines in user space without hooking external daemons or allocating background runtime threads. Every command stage emits lightweight monotonic timestamps that aggregate into clean flame slices and latency percentiles directly inside your terminal.",
+				"details": "Built in Rust with direct procfs and pty sampling, ShellPulse isolates stall points across forked workers, pipe buffer backpressure, and subshell initialization overhead. Profiles can be exported as deterministic JSON traces or replayed inline inside any POSIX-compatible workflow.",
 				"tags": ["Rust", "Linux", "CLI"]
 			},
 			"project2": {

@@ -2,8 +2,8 @@
 	import { resolve } from '$app/paths';
 	import logo from '#lib/assets/logo.svg';
 	import { i18n } from '#lib/i18n.svelte.ts';
-	import type { LogoProps } from './logic/logo-props.ts';
-	import './styles/logo-brand.css';
+	import type { LogoProps } from './__logic/logo-props.ts';
+	import './__styles/logo-brand.css';
 
 	let { centered = false, onclick }: LogoProps = $props();
 </script>

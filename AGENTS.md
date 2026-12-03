@@ -68,6 +68,8 @@ Always use **`yarn`** — **never `npm`**.
     │   │   ├── chevron.svg             # Reusable single chevron (`24x24`, stacked for double arrow)
     │   │   ├── close.svg               # Clear/close (`X`) icon (`24x24`)
     │   │   ├── favicon.svg             # App icon (`<>` chevrons)
+    │   │   ├── follow.svg              # External link / follow icon (`24x24`)
+    │   │   ├── github.svg              # GitHub emblem icon (`24x24`)
     │   │   ├── logo.svg                # Brand SVG logo (viewBox="0 0 385 130", stroke="currentColor")
     │   │   ├── moon.svg                # Dark theme moon icon (`24x24`)
     │   │   ├── palette.svg             # Generic fallback theme icon (`24x24`)
@@ -79,41 +81,46 @@ Always use **`yarn`** — **never `npm`**.
     │   │   ├── project-8-trail.svg     # Project 8 dashed cursor trail layer (`180x68`)
     │   │   ├── search.svg              # Search magnifier icon (`24x24`)
     │   │   ├── sepia.svg               # Sepia theme open-book icon (`24x24`)
+    │   │   ├── share.svg               # Share action icon (`24x24`)
     │   │   └── sun.svg                 # Light theme sun icon (`24x24`)
     │   ├── components/
     │   │   ├── body/
     │   │   │   ├── item/
     │   │   │   │   ├── item.svelte         # Reusable L-corner-bordered container
-    │   │   │   │   ├── logic/item-intro.ts
-    │   │   │   │   └── styles/             # item-frame.css, item-compact.css, item-animations.css
-    │   │   │   └── project/
-    │   │   │       ├── project.svelte      # Shared reusable project card wrapper (`<Item compact>`)
-    │   │   │       ├── logic/project-types.ts
-    │   │   │       └── styles/             # project-card.css, project-preview.css, project-content.css
+    │   │   │   │   ├── __logic/item-intro.ts
+    │   │   │   │   └── __styles/           # item-frame.css, item-compact.css, item-animations.css
+    │   │   │   ├── project/
+    │   │   │   │   ├── project.svelte      # Shared reusable project card wrapper (`<Item compact>`)
+    │   │   │   │   ├── __logic/project-types.ts
+    │   │   │   │   └── __styles/           # project-card.css, project-preview.css, project-content.css
+    │   │   │   └── scroll/
+    │   │   │       ├── scroll.svelte       # Custom floating orb page scrollbar (hidden native bar)
+    │   │   │       ├── __logic/            # scroll-metrics.ts, scroll-wander.ts
+    │   │   │       └── __styles/           # scroll-hiding.css, scroll-orb.css
     │   │   ├── cursor/
     │   │   │   ├── cursor.svelte           # Custom animated "Bibata" SVG cursor
-    │   │   │   ├── logic/                  # cursor-geometry.ts, cursor-engine.ts
-    │   │   │   └── styles/                 # cursor-hiding.css, cursor-canvas.css
+    │   │   │   ├── __logic/                # cursor-geometry.ts, cursor-engine.ts
+    │   │   │   └── __styles/               # cursor-hiding.css, cursor-canvas.css
     │   │   ├── footer/
     │   │   │   ├── footer.svelte           # Global centered copyright footer (+ mobile Internals)
-    │   │   │   ├── logic/footer-year.ts
-    │   │   │   └── styles/                 # footer-layout.css, footer-internals.css, footer-copy.css
+    │   │   │   ├── __logic/footer-year.ts
+    │   │   │   └── __styles/               # footer-layout.css, footer-internals.css, footer-copy.css
     │   │   ├── header/
-    │   │   │   ├── logo/                   # logo.svelte + logic/logo-props.ts + styles/logo-brand.css
-    │   │   │   ├── nav-links/              # nav-links.svelte + logic/(active-route,indicator).ts + styles/
-    │   │   │   ├── navbar/                 # navbar.svelte + logic/ + styles/ (keeps inline Internals)
-    │   │   │   └── selectors/              # selectors.svelte + logic/selector-options.ts + styles/
+    │   │   │   ├── logo/                   # logo.svelte + __logic/logo-props.ts + __styles/logo-brand.css
+    │   │   │   ├── nav-links/              # nav-links.svelte + __logic/(active-route,indicator).ts + __styles/
+    │   │   │   ├── navbar/                 # navbar.svelte + __logic/ + __styles/ (keeps inline Internals)
+    │   │   │   └── selectors/              # selectors.svelte + __logic/selector-options.ts + __styles/
     │   │   └── utils/
-    │   │       ├── arrow/                  # arrow.svelte (`direction`) + logic/arrow-types.ts + styles/
-    │   │       ├── button/                 # button.svelte + logic/button-types.ts + styles/
-    │   │       ├── filter/                 # filter.svelte + logic/filter-helpers.ts + styles/
-    │   │       ├── input/                  # input.svelte (`kind: 'input' | 'message'`) + logic/ + styles/
-    │   │       └── selector/               # selector.svelte + logic/ + styles/
+    │   │       ├── arrow/                  # arrow.svelte (`direction`) + __logic/arrow-types.ts + __styles/
+    │   │       ├── button/                 # button.svelte + __logic/button-types.ts + __styles/
+    │   │       ├── filter/                 # filter.svelte + __logic/filter-helpers.ts + __styles/
+    │   │       ├── input/                  # input.svelte (`kind: 'input' | 'message'`) + __logic/ + __styles/
+    │   │       └── selector/               # selector.svelte + __logic/ + __styles/
     │   ├── effects/
     │   │   ├── grid/
     │   │   │   ├── grid.svelte             # Global ambient dot-grid particle canvas
-    │   │   │   ├── logic/                  # grid.ts, grid-palette.ts, grid-renderer.ts
-    │   │   │   └── styles/grid-canvas.css
+    │   │   │   ├── __logic/                # grid.ts, grid-palette.ts, grid-renderer.ts
+    │   │   │   └── __styles/grid-canvas.css
     │   │   └── typing.svelte.ts            # Module-level per-slide live typewriter state & rAF ticker
     │   ├── locales/
     │   │   ├── en_US.locale.json       # English (US) translations
@@ -125,22 +132,26 @@ Always use **`yarn`** — **never `npm`**.
     │   ├── i18n.svelte.ts              # Reactive i18n state (`i18n.lang`, `i18n.t`, `i18n.locales`, `i18n.init()`)
     │   └── theme.svelte.ts             # Reactive theme state (glob-loaded themes, `DEFAULT_THEME_MODE = 'sepia'`, `isThemeMode()`, `theme.setMode()`, `theme.init()`)
     └── routes/
-        ├── +layout.svelte              # Root layout importing logic/{app-init,page-transition}.ts + styles/{app-shell,page-transition}.css
-        ├── +page.svelte                # Home route (`/`) importing logic/ + styles/
-        ├── logic/                      # app-init.ts, page-transition.ts, home-carousel.ts, home-keyboard.ts
-        ├── styles/                     # app-shell.css, page-transition.css, home-stage.css, home-slide.css, home-arrows.css, home-dots.css
+        ├── +layout.svelte              # Root layout importing __logic/{app-init,page-transition}.ts + __styles/{app-shell,page-transition}.css
+        ├── +page.svelte                # Home route (`/`) importing __logic/ + __styles/
+        ├── __logic/                    # app-init.ts, page-transition.ts, home-carousel.ts, home-keyboard.ts
+        ├── __styles/                   # app-shell.css, page-transition.css, home-stage.css, home-slide.css, home-arrows.css, home-dots.css
         ├── projects/
         │   ├── +page.svelte            # Projects route (`/projects`)
-        │   ├── components/
-        │   │   └── project-{1..9}/     # Each: project-N.svelte + logic/ + optional styles/
-        │   ├── logic/                  # projects-registry.ts, projects-filter.ts
-        │   └── styles/                 # projects-layout.css, projects-empty.css
+        │   ├── __components/
+        │   │   └── project-{1..9}/     # Each: project-N.svelte + __logic/ + optional __styles/
+        │   ├── __logic/                # projects-registry.ts, projects-filter.ts
+        │   ├── __styles/               # projects-layout.css, projects-empty.css
+        │   └── option/
+        │       ├── __components/
+        │       │   └── project-detail/ # Reusable project detail layout (`__logic/`, `__styles/`)
+        │       └── project-1/          # `/projects/option/project-1` (+page.svelte + `__logic/`)
         └── contact/
             ├── +page.svelte            # Contact route (`/contact`)
-            ├── components/
-            │   ├── form/               # form.svelte + logic/contact-form.ts + styles/contact-form.css
-            │   └── socials/            # socials.svelte + logic/socials-links.ts + styles/
-            └── styles/contact-layout.css
+            ├── __components/
+            │   ├── form/               # form.svelte + __logic/contact-form.ts + __styles/contact-form.css
+            │   └── socials/            # socials.svelte + __logic/socials-links.ts + __styles/
+            └── __styles/contact-layout.css
 ```
 
 ### Path Aliases
@@ -160,7 +171,7 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - `src/app.html` loads `JetBrains Mono Nerd Font` from `/fonts/JetBrainsMonoNerdFont-Regular.ttf`, binds `--font-primary`, and maps Bootstrap's global variables (`--bs-font-sans-serif`, `--bs-font-monospace`, `--bs-body-font-family`, `--bs-body-bg`, `--bs-body-color`, `--bs-border-color`, `--bs-link-color`, `--bs-link-hover-color`) to `--font-primary` and our `--color-*` theme variables.
 - `html { min-height: 100dvh; background-color: var(--color-background-base); }` ensures the root `<html>` element always spans the full viewport height even on short or empty pages (preventing `:global(*) { cursor: none !important; }` from revealing the OS cursor below short content) and holds the base background behind `body`.
 - `html body { background-color: transparent; }` overrides Bootstrap's `body` background so a live `div[data-theme-wave]` overlay (`position: fixed; inset: 0; z-index: -2; pointer-events: none;`) and `<Effect />` canvas (`z-index: -1`) can animate between `html`'s background and the foreground content (`color: var(--color-text-primary); transition: color 0.3s ease;`, disabled under `prefers-reduced-motion: reduce`), while `[data-theme-wave-surface]` elements use `isolation: isolate` + `div[data-theme-wave-fill]` (`z-index: -1`) to stay synced with the circular reveal above their own opaque background.
-- `src/routes/+layout.svelte` imports `bootstrap/dist/css/bootstrap.min.css` (CSS only; no Bootstrap JS so SSR stays safe and Svelte 5 `$state` controls interactivity), initializes both theme and i18n on mount (`theme.init()`, `i18n.init()`), sets the favicon, renders `<Effect />` and `<Cursor />` globally, wraps `<Navbar />`, a flex-growing `.app-content.page-transition-stage` slot for `{@render children()}`, and `<Footer />` inside a full-height flex shell (`.app-shell { min-height: 100dvh; }`), and runs a sequential Web Animations API fade-out (`140ms`) / fade-in (`180ms`) transition via `onNavigate` (`logic/page-transition.ts`, `styles/page-transition.css`, instant under `prefers-reduced-motion: reduce`) while keeping global chrome persistent.
+- `src/routes/+layout.svelte` imports `bootstrap/dist/css/bootstrap.min.css` (CSS only; no Bootstrap JS so SSR stays safe and Svelte 5 `$state` controls interactivity), initializes both theme and i18n on mount (`theme.init()`, `i18n.init()`), sets the favicon, renders `<Effect />`, `<Cursor />`, and `<Scroll />` globally, wraps `<Navbar />`, a flex-growing `.app-content.page-transition-stage` slot for `{@render children()}`, and `<Footer />` inside a full-height flex shell (`.app-shell { min-height: 100dvh; }`), and runs a sequential Web Animations API fade-out (`140ms`) / fade-in (`180ms`) transition via `onNavigate` (`__logic/page-transition.ts`, `__styles/page-transition.css`, instant under `prefers-reduced-motion: reduce`) while keeping global chrome persistent.
 
 ### 4.2 Theming (`src/lib/theme.svelte.ts` & `src/lib/themes/*.theme.json`)
 
@@ -185,7 +196,7 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 
 ### 4.4 Custom Cursor (`src/lib/components/cursor/cursor.svelte`)
 
-- Modularized with `logic/cursor-geometry.ts` (vertex math & rounded polygon path generation), `logic/cursor-engine.ts` (`shouldDisableCursor`, `isInteractiveTarget`, `startCursorAnimation`), `styles/cursor-hiding.css` (`* { cursor: none !important; }`), and `styles/cursor-canvas.css`.
+- Modularized with `__logic/cursor-geometry.ts` (vertex math & rounded polygon path generation), `__logic/cursor-engine.ts` (`shouldDisableCursor`, `isInteractiveTarget`, `startCursorAnimation`), `__styles/cursor-hiding.css` (`* { cursor: none !important; }`), and `__styles/cursor-canvas.css`.
 - Disabled automatically on `(pointer: coarse)` or `(prefers-reduced-motion: reduce)` (falling back to `cursor: auto !important` and hiding `.cursor-canvas`).
 - Tracks `mousemove`, `mousedown`, `mouseup`, and `mouseover` (detecting interactive targets via `target?.closest('button, a, [role="button"], input, select, textarea')`).
 - Animates a 4-vertex rounded polygon (`noseTip`, `rightWingPos`, `backNotch`, `leftWingPos`) via `requestAnimationFrame` with angle interpolation (`lerpAngle`), wing inertia, and stretch clamping (`clampOffset`).
@@ -197,44 +208,46 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 
 ### 4.5 Header, Nav Components & Selectors (`src/lib/components/header/*`, `src/lib/components/utils/selector/`, `src/lib/components/utils/arrow/`)
 
-- `src/lib/components/utils/arrow/arrow.svelte` is a reusable double-chevron icon component (`direction: 'up' | 'down' | 'left' | 'right'`, `size`, `animated`, `class`) with extracted `logic/arrow-types.ts`, `styles/arrow-direction.css`, and `styles/arrow-cascade.css` driving the staggered opacity cascade animation (reused across the mobile navbar drawer toggle and home carousel side arrows).
-- `src/lib/components/utils/selector/selector.svelte` is a generic reusable single-selector component (`generics="T extends string"`) with extracted `logic/` (`selector-types.ts`, `selector-position.ts`) and `styles/` (`selector-trigger.css`, `selector-menu.css`). It captures trigger center coordinates on selection, handles outside-click/`Escape` dismissal, overrides Bootstrap's `--bs-dropdown-*` vars with `--color-*` theme vars, and renders crisp circular triggers.
-- `src/lib/components/header/logo/logo.svelte` isolates the home `#lib/assets/logo.svg` CSS alpha-mask brand link (`centered?: boolean`, `onclick?: () => void`) with `logic/logo-props.ts` and `styles/logo-brand.css`.
-- `src/lib/components/header/nav-links/nav-links.svelte` isolates the `Home`, `Projects`, `Contact` navigation links for both desktop (`variant = 'desktop'`, with measured `.nav-indicator` tracked by `logic/active-route.ts` and `logic/indicator.ts`) and mobile (`variant = 'mobile'`, 2-column centered grid).
-- `src/lib/components/header/selectors/selectors.svelte` groups both theme and language `<Selector>` instances inside `data-theme-immediate` with `scope: 'desktop' | 'mobile'` (`logic/selector-options.ts`, `styles/selectors.css`).
-- `src/lib/components/header/navbar/navbar.svelte` (`logic/`: `scroll-state.ts`, `mobile-drawer.ts`, `menu-state.ts`; `styles/`: `header-shell.css`, `internals-button.css`, `mobile-drawer.css`) pins sticky desktop/tablet (`>= 768px`) and mobile (`< 768px`) bars (`position: sticky; top: 0; z-index: 100;`, `.scrolled` `68%` `--color-background-base` + `blur(6px)`), composing `<Logo />`, `<NavLinks />`, `<Selectors />`, inline `Internals`, and `<Arrow />`. All visible text and `aria-label` strings come from `i18n.t.navbar`.
+- `src/lib/components/utils/arrow/arrow.svelte` is a reusable double-chevron icon component (`direction: 'up' | 'down' | 'left' | 'right'`, `size`, `animated`, `class`) with extracted `__logic/arrow-types.ts`, `__styles/arrow-direction.css`, and `__styles/arrow-cascade.css` driving the staggered opacity cascade animation (reused across the mobile navbar drawer toggle and home carousel side arrows).
+- `src/lib/components/utils/selector/selector.svelte` is a generic reusable single-selector component (`generics="T extends string"`) with extracted `__logic/` (`selector-types.ts`, `selector-position.ts`) and `__styles/` (`selector-trigger.css`, `selector-menu.css`). It captures trigger center coordinates on selection, handles outside-click/`Escape` dismissal, overrides Bootstrap's `--bs-dropdown-*` vars with `--color-*` theme vars, and renders crisp circular triggers.
+- `src/lib/components/header/logo/logo.svelte` isolates the home `#lib/assets/logo.svg` CSS alpha-mask brand link (`centered?: boolean`, `onclick?: () => void`) with `__logic/logo-props.ts` and `__styles/logo-brand.css`.
+- `src/lib/components/header/nav-links/nav-links.svelte` isolates the `Home`, `Projects`, `Contact` navigation links for both desktop (`variant = 'desktop'`, with measured `.nav-indicator` tracked by `__logic/active-route.ts` and `__logic/indicator.ts`) and mobile (`variant = 'mobile'`, 2-column centered grid).
+- `src/lib/components/header/selectors/selectors.svelte` groups both theme and language `<Selector>` instances inside `data-theme-immediate` with `scope: 'desktop' | 'mobile'` (`__logic/selector-options.ts`, `__styles/selectors.css`).
+- `src/lib/components/header/navbar/navbar.svelte` (`__logic/`: `scroll-state.ts`, `mobile-drawer.ts`, `menu-state.ts`; `__styles/`: `header-shell.css`, `internals-button.css`, `mobile-drawer.css`) pins sticky desktop/tablet (`>= 768px`) and mobile (`< 768px`) bars (`position: sticky; top: 0; z-index: 100;`, `.scrolled` `68%` `--color-background-base` + `blur(6px)`), composing `<Logo />`, `<NavLinks />`, `<Selectors />`, inline `Internals`, and `<Arrow />`. All visible text and `aria-label` strings come from `i18n.t.navbar`.
 
-### 4.6 Reusable Body Item, Project Wrapper & Home Carousel (`src/lib/components/body/*`, `src/lib/effects/typing.svelte.ts`, `src/routes/+page.svelte`)
+### 4.6 Reusable Body Item, Project Wrapper, Custom Scroll & Home Carousel (`src/lib/components/body/*`, `src/lib/effects/typing.svelte.ts`, `src/routes/+page.svelte`)
 
-- `src/lib/components/body/item/item.svelte` (`logic/item-intro.ts`, `styles/`: `item-frame.css`, `item-compact.css`, `item-animations.css`) draws L-shaped `--color-text-primary` corner borders around `.body-item-content` with `compact?: boolean` grid support, delayed post-load intro fade-in, and diagonal outward hover motion.
-- `src/lib/components/body/project/project.svelte` (`logic/project-types.ts`, `styles/`: `project-card.css`, `project-preview.css`, `project-content.css`) wraps `<Item compact>` around a reusable card surface accepting `title`, `category`, `description`, `tags`, optional `preview` / `titleAccessory` snippets, and `showRule` / `ruleTone`.
+- `src/lib/components/body/item/item.svelte` (`__logic/item-intro.ts`, `__styles/`: `item-frame.css`, `item-compact.css`, `item-animations.css`) draws L-shaped `--color-text-primary` corner borders around `.body-item-content` with `compact?: boolean` grid support, delayed post-load intro fade-in, and diagonal outward hover motion.
+- `src/lib/components/body/project/project.svelte` (`__logic/project-types.ts`, `__styles/`: `project-card.css`, `project-preview.css`, `project-content.css`) wraps `<Item compact>` around a reusable card surface accepting `title`, `category`, `description`, `tags`, optional `preview` / `titleAccessory` snippets, and `showRule` / `ruleTone`.
+- `src/lib/components/body/scroll/scroll.svelte` (`__logic/`: `scroll-metrics.ts`, `scroll-wander.ts`; `__styles/`: `scroll-hiding.css`, `scroll-orb.css`) hides native scrollbars and renders a global floating `26px` theme-aware orb (smaller than the `36px` selector triggers, with zero track bar) when a page is scrollable; gently wanders within a `2.8px` disk (`ORB_WANDER_RADIUS`, smaller than the `4px`–`10px` grid orbs) and supports smooth pointer dragging and keyboard scroll navigation.
 - `src/lib/effects/typing.svelte.ts` manages per-slide live typewriter state keyed by `slide.id` at module scope in a single `requestAnimationFrame` loop.
-- `src/routes/+page.svelte` (modularized with `src/routes/logic/` `home-carousel.ts` + `home-keyboard.ts` and `src/routes/styles/` `home-stage.css`, `home-slide.css`, `home-arrows.css`, `home-dots.css`) composes `<Item>`, layout-locked live typing (`.slide-shell` with `background-color: var(--color-background-base)` and `data-theme-wave-surface`), Skip button, `<Arrow direction="left" | "right" />`, and bottom pagination dots across desktop, tablet, and compressed portrait mobile breakpoints.
+- `src/routes/+page.svelte` (modularized with `src/routes/__logic/` `home-carousel.ts` + `home-keyboard.ts` and `src/routes/__styles/` `home-stage.css`, `home-slide.css`, `home-arrows.css`, `home-dots.css`) composes `<Item>`, layout-locked live typing (`.slide-shell` with `background-color: var(--color-background-base)` and `data-theme-wave-surface`), Skip button, `<Arrow direction="left" | "right" />`, and bottom pagination dots across desktop, tablet, and compressed portrait mobile breakpoints.
 
 ### 4.7 Global Particle Background Effect (`src/lib/effects/grid/grid.svelte`)
 
-- Modularized with `logic/` (`grid.ts`, `grid-palette.ts`, `grid-renderer.ts`) and `styles/grid-canvas.css`.
+- Modularized with `__logic/` (`grid.ts`, `grid-palette.ts`, `grid-renderer.ts`) and `__styles/grid-canvas.css`.
 - Rendered globally in `src/routes/+layout.svelte` (`<Effect />`) on an `aria-hidden`, `pointer-events: none` HiDPI `<canvas class="effect-canvas">` at `z-index: -1` (layered above `div[data-theme-wave]` at `z-index: -2` and behind foreground page content and `<Cursor />`), disabled under `prefers-reduced-motion: reduce`.
 - Renders a viewport-centered dot grid (`GRID_SPACING = 76px`, `4px`–`10px` local sinusoidal wander), shrinking dots near the pointer (`0.32x` radius / `0.35x` alpha inside `110px`–`170px` `circleRadius`) with an asymmetric `~1.78x` outer halo, synced dynamically to `--color-*` variables via `MutationObserver`.
 
 ### 4.8 Global Footer (`src/lib/components/footer/footer.svelte`)
 
-- Modularized with `logic/footer-year.ts` and `styles/` (`footer-layout.css`, `footer-internals.css`, `footer-copy.css`).
+- Modularized with `__logic/footer-year.ts` and `__styles/` (`footer-layout.css`, `footer-internals.css`, `footer-copy.css`).
 - Rendered globally at the bottom of `.app-shell` in `src/routes/+layout.svelte`, displaying mobile-only `.footer-internals` above centered localized `© {year} rtxct` copyright copy.
 
 ### 4.9 Reusable Filter & Projects Route (`src/lib/components/utils/filter/`, `src/routes/projects/`)
 
-- `src/lib/components/utils/filter/filter.svelte` (`logic/filter-helpers.ts`, `styles/`: `filter-field.css`, `filter-clear.css`) provides a reusable bindable search input with search icon and clear button.
-- `src/routes/projects/components/project-1/` through `project-9/` each isolate `<Project>` composition plus their own `logic/` data/config and `styles/` preview rules.
-- `src/routes/projects/+page.svelte` (`logic/`: `projects-registry.ts`, `projects-filter.ts`; `styles/`: `projects-layout.css`, `projects-empty.css`) mounts `<Filter>` above a responsive 3/2/1-column grid of `project-1`..`project-9`.
+- `src/lib/components/utils/filter/filter.svelte` (`__logic/filter-helpers.ts`, `__styles/`: `filter-field.css`, `filter-clear.css`) provides a reusable bindable search input with search icon and clear button.
+- `src/routes/projects/__components/project-1/` through `project-9/` each isolate `<Project>` composition plus their own `__logic/` data/config and `__styles/` preview rules (`project-1.svelte` links to `/projects/option/project-1`).
+- `src/routes/projects/+page.svelte` (`__logic/`: `projects-registry.ts`, `projects-filter.ts`; `__styles/`: `projects-layout.css`, `projects-empty.css`) mounts `<Filter>` above a responsive 3/2/1-column grid of `project-1`..`project-9`.
+- `src/routes/projects/option/__components/project-detail/project-detail.svelte` (`__logic/project-actions.ts`, `__styles/`: `project-detail-layout.css`, `project-detail-actions.css`, `project-detail-content.css`) implements the centered project detail header (left `<Arrow direction="left" />` back to `/projects`, center `<h1>`, right `github.svg` `<Selector align="end" showAllOptions>` with `share` and `follow` actions), top/bottom copy paragraphs, and an empty 16:9 `<Item>` media frame (`src/routes/projects/option/project-1/+page.svelte` renders Project 1).
 
 ### 4.10 Reusable Button, Input & Contact Route (`src/lib/components/utils/button/`, `src/lib/components/utils/input/`, `src/routes/contact/`)
 
-- `src/lib/components/utils/button/button.svelte` (`logic/button-types.ts`, `styles/`: `button-base.css`, `button-variants.css`) provides `default` and `primary` theme-aware action/submit buttons.
-- `src/lib/components/utils/input/input.svelte` (`logic/input-types.ts`, `styles/`: `input-label.css`, `input-control.css`) provides a reusable typed form field (`kind: 'input' | 'message'`, `inputType`, `labelAlign: 'left' | 'right'`, bindable `value`).
-- `src/routes/contact/components/socials/socials.svelte` (`logic/socials-links.ts`, `styles/`: `socials-card.css`, `socials-list.css`) isolates `<Item compact>` with mock LinkedIn/GitHub entries and a bottom WhatsApp `<Button>`.
-- `src/routes/contact/components/form/form.svelte` (`logic/contact-form.ts`, `styles/contact-form.css`) isolates `<Input kind="input">` (`Name`, `Contact`), `<Input kind="message">` (`Message`), and submit `<Button variant="primary">` as a UI-only mock form.
-- `src/routes/contact/+page.svelte` (`styles/contact-layout.css`) arranges `<Socials />` and `<Form />` in a responsive 2-column / 1-column mobile grid.
+- `src/lib/components/utils/button/button.svelte` (`__logic/button-types.ts`, `__styles/`: `button-base.css`, `button-variants.css`) provides `default` and `primary` theme-aware action/submit buttons.
+- `src/lib/components/utils/input/input.svelte` (`__logic/input-types.ts`, `__styles/`: `input-label.css`, `input-control.css`) provides a reusable typed form field (`kind: 'input' | 'message'`, `inputType`, `labelAlign: 'left' | 'right'`, bindable `value`).
+- `src/routes/contact/__components/socials/socials.svelte` (`__logic/socials-links.ts`, `__styles/`: `socials-card.css`, `socials-list.css`) isolates `<Item compact>` with mock LinkedIn/GitHub entries and a bottom WhatsApp `<Button>`.
+- `src/routes/contact/__components/form/form.svelte` (`__logic/contact-form.ts`, `__styles/contact-form.css`) isolates `<Input kind="input">` (`Name`, `Contact`), `<Input kind="message">` (`Message`), and submit `<Button variant="primary">` as a UI-only mock form.
+- `src/routes/contact/+page.svelte` (`__styles/contact-layout.css`) arranges `<Socials />` and `<Form />` in a responsive 2-column / 1-column mobile grid.
 
 ---
 

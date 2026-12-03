@@ -1,9 +1,9 @@
 <script lang="ts">
 	import closeIcon from '#lib/assets/close.svg';
 	import searchIcon from '#lib/assets/search.svg';
-	import { hasFilterQuery } from './logic/filter-helpers.ts';
-	import './styles/filter-field.css';
-	import './styles/filter-clear.css';
+	import { hasFilterQuery } from './__logic/filter-helpers.ts';
+	import './__styles/filter-field.css';
+	import './__styles/filter-clear.css';
 
 	interface Props {
 		value?: string;

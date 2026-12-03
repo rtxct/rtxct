@@ -3,11 +3,11 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { i18n } from '#lib/i18n.svelte.ts';
-	import { getActiveRoute, type NavRoute } from './logic/active-route.ts';
-	import { measureIndicatorElement, observeIndicatorContainer } from './logic/indicator.ts';
-	import './styles/nav-links.css';
-	import './styles/nav-indicator.css';
-	import './styles/mobile-nav-links.css';
+	import { getActiveRoute, type NavRoute } from './__logic/active-route.ts';
+	import { measureIndicatorElement, observeIndicatorContainer } from './__logic/indicator.ts';
+	import './__styles/nav-links.css';
+	import './__styles/nav-indicator.css';
+	import './__styles/mobile-nav-links.css';
 
 	interface Props {
 		variant?: 'desktop' | 'mobile';

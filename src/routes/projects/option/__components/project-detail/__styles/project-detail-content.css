@@ -1,0 +1,38 @@
+.project-detail-text {
+	max-width: 44rem;
+	width: 100%;
+	color: var(--color-text-secondary);
+	font-size: 0.95rem;
+	line-height: 1.8;
+	transition: color 0.3s ease;
+}
+
+.project-detail-media-wrap {
+	max-width: 48rem;
+	width: 100%;
+}
+
+.project-detail-media {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border-radius: 0.95rem;
+	background-color: var(--color-background-surface);
+	border: 1px solid var(--color-border-subtle);
+	transition:
+		border-color 0.2s ease,
+		background-color 0.25s ease;
+}
+
+@media (max-width: 767.98px) {
+	.project-detail-text {
+		font-size: 0.9rem;
+		line-height: 1.7;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-detail-text,
+	.project-detail-media {
+		transition: none;
+	}
+}

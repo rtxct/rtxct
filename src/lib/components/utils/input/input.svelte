@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { InputFieldKind, InputHtmlType, InputLabelAlign } from './logic/input-types.ts';
-	import './styles/input-label.css';
-	import './styles/input-control.css';
+	import type { InputFieldKind, InputHtmlType, InputLabelAlign } from './__logic/input-types.ts';
+	import './__styles/input-label.css';
+	import './__styles/input-control.css';
 
 	interface Props {
 		id: string;

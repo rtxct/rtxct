@@ -4,10 +4,10 @@
 		getInitialIntroPhase,
 		scheduleIntroSequence,
 		type IntroPhase
-	} from './logic/item-intro.ts';
-	import './styles/item-frame.css';
-	import './styles/item-compact.css';
-	import './styles/item-animations.css';
+	} from './__logic/item-intro.ts';
+	import './__styles/item-frame.css';
+	import './__styles/item-compact.css';
+	import './__styles/item-animations.css';
 
 	interface Props {
 		children?: Snippet;

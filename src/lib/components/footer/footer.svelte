@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { i18n } from '#lib/i18n.svelte.ts';
-	import { getCurrentYear } from './logic/footer-year.ts';
-	import './styles/footer-layout.css';
-	import './styles/footer-internals.css';
-	import './styles/footer-copy.css';
+	import { getCurrentYear } from './__logic/footer-year.ts';
+	import './__styles/footer-layout.css';
+	import './__styles/footer-internals.css';
+	import './__styles/footer-copy.css';
 
 	const year = getCurrentYear();
 </script>

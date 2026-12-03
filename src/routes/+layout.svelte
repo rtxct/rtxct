@@ -5,14 +5,15 @@
 
 	import { onMount } from 'svelte';
 	import { onNavigate } from '$app/navigation';
+	import Scroll from '#lib/components/body/scroll/scroll.svelte';
 	import Cursor from '#lib/components/cursor/cursor.svelte';
 	import Effect from '#lib/effects/grid/grid.svelte';
 	import Footer from '#lib/components/footer/footer.svelte';
 	import Navbar from '#lib/components/header/navbar/navbar.svelte';
-	import { initializeApp } from './logic/app-init.ts';
-	import { createPageTransitionController } from './logic/page-transition.ts';
-	import './styles/app-shell.css';
-	import './styles/page-transition.css';
+	import { initializeApp } from './__logic/app-init.ts';
+	import { createPageTransitionController } from './__logic/page-transition.ts';
+	import './__styles/app-shell.css';
+	import './__styles/page-transition.css';
 
 	let { children }: LayoutProps = $props();
 	let contentEl = $state<HTMLDivElement>();
@@ -33,6 +34,7 @@
 
 <Effect />
 <Cursor />
+<Scroll />
 
 <div class="app-shell d-flex flex-column">
 	<Navbar />

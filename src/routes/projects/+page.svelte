@@ -1,10 +1,10 @@
 <script lang="ts">
 	import Filter from '#lib/components/utils/filter/filter.svelte';
 	import { i18n } from '#lib/i18n.svelte.ts';
-	import { filterProjects } from './logic/projects-filter.ts';
-	import { projectEntries } from './logic/projects-registry.ts';
-	import './styles/projects-layout.css';
-	import './styles/projects-empty.css';
+	import { filterProjects } from './__logic/projects-filter.ts';
+	import { projectEntries } from './__logic/projects-registry.ts';
+	import './__styles/projects-layout.css';
+	import './__styles/projects-empty.css';
 
 	let query = $state('');
 
