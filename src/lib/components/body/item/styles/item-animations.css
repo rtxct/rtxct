@@ -1,0 +1,49 @@
+.body-item.intro-waiting::before {
+	opacity: 0;
+	transform: translate(calc(-1 * var(--corner-offset)), calc(-1 * var(--corner-offset)));
+	transition: none;
+}
+
+.body-item.intro-waiting::after {
+	opacity: 0;
+	transform: translate(var(--corner-offset), var(--corner-offset));
+	transition: none;
+}
+
+.body-item.intro-entering::before,
+.body-item.intro-entering::after {
+	opacity: 1;
+	transform: translate(0, 0);
+	transition:
+		opacity 1.1s ease-out,
+		transform 1.1s cubic-bezier(0.25, 0.8, 0.25, 1),
+		border-color 0.2s ease;
+}
+
+.body-item:not(.intro-waiting):not(.intro-entering):hover::before {
+	transform: translate(calc(-1 * var(--corner-offset)), calc(-1 * var(--corner-offset)));
+}
+
+.body-item:not(.intro-waiting):not(.intro-entering):hover::after {
+	transform: translate(var(--corner-offset), var(--corner-offset));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.body-item::before,
+	.body-item::after,
+	.body-item.intro-entering::before,
+	.body-item.intro-entering::after {
+		transition: none;
+	}
+
+	.body-item.intro-waiting::before,
+	.body-item.intro-waiting::after {
+		opacity: 1;
+		transform: none;
+	}
+
+	.body-item:not(.intro-waiting):not(.intro-entering):hover::before,
+	.body-item:not(.intro-waiting):not(.intro-entering):hover::after {
+		transform: none;
+	}
+}

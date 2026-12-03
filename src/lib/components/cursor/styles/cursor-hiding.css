@@ -1,0 +1,9 @@
+* {
+	cursor: none !important;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+	* {
+		cursor: auto !important;
+	}
+}

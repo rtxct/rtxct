@@ -1,0 +1,26 @@
+.p9-tree {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+}
+
+.p9-node {
+	width: 0.75rem;
+	height: 0.75rem;
+	border-radius: 50%;
+}
+
+.p9-node-root {
+	background-color: var(--color-accent-primary);
+}
+
+.p9-node-leaf {
+	background-color: var(--color-text-secondary);
+}
+
+.p9-link {
+	width: 2.25rem;
+	height: 2px;
+	background-color: var(--color-border-strong);
+}

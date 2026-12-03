@@ -1,0 +1,58 @@
+.body-item {
+	--corner-offset: 12px;
+	position: relative;
+	width: 100%;
+	padding: 2.25rem 2.75rem;
+}
+
+.body-item::before,
+.body-item::after {
+	content: '';
+	position: absolute;
+	width: min(46%, 18rem);
+	height: 3.25rem;
+	pointer-events: none;
+	border-style: solid;
+	border-color: var(--color-text-primary);
+	border-width: 0;
+	transition:
+		transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 0.2s ease;
+}
+
+.body-item::before {
+	top: 0;
+	left: 0;
+	border-top-width: 2px;
+	border-left-width: 2px;
+}
+
+.body-item::after {
+	right: 0;
+	bottom: 0;
+	border-right-width: 2px;
+	border-bottom-width: 2px;
+}
+
+.body-item-content {
+	width: 100%;
+}
+
+@media (max-width: 991.98px) {
+	.body-item {
+		padding: 1.75rem 2rem;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.body-item {
+		--corner-offset: 8px;
+		padding: 1.5rem 1.35rem;
+	}
+
+	.body-item::before,
+	.body-item::after {
+		width: min(46%, 10rem);
+		height: 2.5rem;
+	}
+}

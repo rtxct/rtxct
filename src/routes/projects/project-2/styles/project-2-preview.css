@@ -1,0 +1,32 @@
+.p2-swatches {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 0.4rem;
+	width: 100%;
+}
+
+.p2-swatch {
+	height: 2.25rem;
+	border-radius: 0.35rem;
+	border: 1px solid var(--color-border-faint);
+}
+
+.p2-swatch-recessed {
+	background-color: var(--color-background-base);
+}
+
+.p2-swatch-elevated {
+	background-color: var(--color-background-overlay);
+}
+
+.p2-swatch-emphasis {
+	background-color: var(--color-accent-emphasis);
+}
+
+.p2-swatch-accent {
+	background-color: var(--color-accent-primary);
+}
+
+.p2-swatch-text {
+	background-color: var(--color-text-primary);
+}

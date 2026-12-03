@@ -1,0 +1,2 @@
+export const TRAIL_PATH = 'M28 50 Q 64 18 106 34';
+export const CURSOR_POINTS = '114,22 132,36 121,39 116,49';

@@ -1,0 +1,30 @@
+.header-internals {
+	padding: 0.35rem 0;
+	color: var(--color-text-secondary);
+	font: inherit;
+	font-size: 0.95rem;
+	white-space: nowrap;
+	transition:
+		color 0.2s ease,
+		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header-internals:hover {
+	color: var(--color-text-primary);
+	transform: scale(1.06);
+}
+
+.header-internals:active {
+	transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.header-internals {
+		transition: none;
+	}
+
+	.header-internals:hover,
+	.header-internals:active {
+		transform: none;
+	}
+}

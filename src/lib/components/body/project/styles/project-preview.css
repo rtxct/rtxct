@@ -1,0 +1,25 @@
+.project-preview-box {
+	height: 4.5rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.55rem;
+	background-color: var(--color-background-recessed);
+	border: 1px solid var(--color-border-faint);
+}
+
+.project-rule {
+	width: 2.5rem;
+	height: 2px;
+	border-radius: 999px;
+}
+
+.project-rule-accent {
+	background-color: var(--color-accent-primary);
+}
+
+.project-rule-emphasis {
+	background-color: var(--color-accent-emphasis);
+}
+
+.project-rule-border {
+	background-color: var(--color-border-strong);
+}

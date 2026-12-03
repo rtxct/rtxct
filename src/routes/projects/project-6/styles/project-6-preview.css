@@ -1,0 +1,28 @@
+.p6-diff-bars {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.5rem;
+	width: 100%;
+}
+
+.p6-diff-line {
+	display: block;
+	height: 0.35rem;
+	border-radius: 999px;
+}
+
+.p6-diff-add {
+	width: 72%;
+	background-color: var(--color-accent-primary);
+}
+
+.p6-diff-neutral {
+	width: 88%;
+	background-color: var(--color-border-strong);
+}
+
+.p6-diff-muted {
+	width: 54%;
+	background-color: var(--color-text-muted);
+}

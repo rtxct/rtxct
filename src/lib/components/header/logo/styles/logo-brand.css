@@ -1,0 +1,40 @@
+.brand-logo {
+	justify-self: start;
+	color: var(--color-text-primary);
+	transition:
+		color 0.2s ease,
+		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-logo-centered {
+	justify-self: center;
+}
+
+.brand-logo-mark {
+	display: block;
+	height: 2rem;
+	aspect-ratio: 385 / 130;
+	background-color: currentColor;
+	-webkit-mask: var(--logo-url) no-repeat center / contain;
+	mask: var(--logo-url) no-repeat center / contain;
+}
+
+.brand-logo:hover {
+	color: var(--color-accent-primary);
+	transform: scale(1.06);
+}
+
+.brand-logo:active {
+	transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.brand-logo {
+		transition: none;
+	}
+
+	.brand-logo:hover,
+	.brand-logo:active {
+		transform: none;
+	}
+}

@@ -1,0 +1,56 @@
+.home-page {
+	flex: 1;
+	overflow-x: clip;
+}
+
+.carousel-stage {
+	display: grid;
+	grid-template-columns: auto minmax(0, 44rem) auto;
+	grid-template-areas:
+		'prev item next'
+		'. dots .';
+	align-items: center;
+	justify-content: center;
+	column-gap: 1.5rem;
+	row-gap: 2.5rem;
+}
+
+.arrow-prev {
+	grid-area: prev;
+}
+
+.home-item-wrap {
+	grid-area: item;
+	width: 100%;
+}
+
+.arrow-next {
+	grid-area: next;
+}
+
+.home-dots {
+	grid-area: dots;
+}
+
+@media (max-width: 991.98px) {
+	.carousel-stage {
+		column-gap: 0.75rem;
+		row-gap: 2rem;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.home-page {
+		padding-block: 1.25rem;
+	}
+
+	.carousel-stage {
+		grid-template-columns: auto 1fr auto;
+		grid-template-areas:
+			'item item item'
+			'prev dots next';
+		max-width: 24rem;
+		column-gap: 0.5rem;
+		row-gap: 1.25rem;
+	}
+}

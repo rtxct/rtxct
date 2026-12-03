@@ -1,0 +1,37 @@
+.home-arrow-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+	color: var(--color-text-secondary);
+	flex-shrink: 0;
+	transition:
+		color 0.2s ease,
+		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-arrow-btn:hover {
+	color: var(--color-accent-primary);
+	transform: scale(1.12);
+}
+
+.home-arrow-btn:active {
+	transform: scale(0.92);
+}
+
+@media (max-width: 767.98px) {
+	.home-arrow-btn {
+		padding: 0.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home-arrow-btn {
+		transition: none;
+	}
+
+	.home-arrow-btn:hover,
+	.home-arrow-btn:active {
+		transform: none;
+	}
+}

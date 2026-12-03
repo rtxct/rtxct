@@ -14,7 +14,7 @@ interface SlideTypingState {
 	nextTickAt: number;
 }
 
-let progress = $state<Record<string, SlideTypingState>>({});
+const progress = $state<Record<string, SlideTypingState>>({});
 let frameId: number | null = null;
 
 function getCharDelay(char: string): number {

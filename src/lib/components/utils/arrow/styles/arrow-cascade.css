@@ -1,0 +1,32 @@
+.ui-arrow-animated .ui-arrow-line {
+	opacity: 0.15;
+	animation: ui-arrow-cascade 1.6s ease-in-out infinite;
+}
+
+.ui-arrow-animated .ui-arrow-first {
+	animation-delay: 0s;
+}
+
+.ui-arrow-animated .ui-arrow-second {
+	animation-delay: 0.35s;
+}
+
+@keyframes ui-arrow-cascade {
+	0%,
+	100% {
+		opacity: 0.15;
+	}
+	40% {
+		opacity: 1;
+	}
+	75% {
+		opacity: 0.15;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ui-arrow-animated .ui-arrow-line {
+		animation: none;
+		opacity: 1;
+	}
+}

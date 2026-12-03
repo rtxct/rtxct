@@ -1,0 +1,33 @@
+.filter-clear {
+	width: 1.5rem;
+	height: 1.5rem;
+	padding: 0;
+	border-radius: 50%;
+	background-color: transparent;
+	color: var(--color-text-muted);
+	transition:
+		color 0.18s ease,
+		background-color 0.18s ease,
+		transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter-clear:hover {
+	color: var(--color-accent-primary);
+	background-color: var(--color-accent-tint);
+	transform: scale(1.08);
+}
+
+.filter-clear:active {
+	transform: scale(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.filter-clear {
+		transition: none;
+	}
+
+	.filter-clear:hover,
+	.filter-clear:active {
+		transform: none;
+	}
+}

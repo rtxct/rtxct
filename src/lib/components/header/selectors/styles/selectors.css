@@ -1,0 +1,13 @@
+.header-selectors {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-inline: auto;
+}
+
+.header-selectors-mobile {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+}

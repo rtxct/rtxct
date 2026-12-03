@@ -1,0 +1,27 @@
+.nav-indicator {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	height: 2px;
+	background-color: var(--color-accent-primary);
+	border-radius: 999px;
+	pointer-events: none;
+	opacity: 0;
+}
+
+.nav-indicator.visible {
+	opacity: 1;
+}
+
+.nav-indicator.ready {
+	transition:
+		transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+		width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nav-indicator.ready {
+		transition: none;
+	}
+}

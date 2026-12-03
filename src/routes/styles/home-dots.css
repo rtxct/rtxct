@@ -1,0 +1,39 @@
+.home-dot {
+	width: 0.7rem;
+	height: 0.7rem;
+	padding: 0;
+	border-radius: 50%;
+	border: 1.5px solid var(--color-text-secondary);
+	background-color: transparent;
+	appearance: none;
+	-webkit-appearance: none;
+	transition:
+		border-color 0.2s ease,
+		background-color 0.2s ease,
+		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-dot:hover {
+	border-color: var(--color-text-primary);
+	transform: scale(1.2);
+}
+
+.home-dot:active {
+	transform: scale(0.9);
+}
+
+.home-dot.active {
+	border-color: var(--color-accent-primary);
+	background-color: var(--color-accent-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home-dot {
+		transition: none;
+	}
+
+	.home-dot:hover,
+	.home-dot:active {
+		transform: none;
+	}
+}

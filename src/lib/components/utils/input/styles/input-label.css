@@ -1,0 +1,16 @@
+.ui-field-label {
+	color: var(--color-text-secondary);
+	font-size: 0.85rem;
+	font-weight: 500;
+	text-align: left;
+}
+
+.ui-field-label-right {
+	text-align: right;
+}
+
+@media (max-width: 767.98px) {
+	.ui-field-label-right {
+		text-align: left;
+	}
+}

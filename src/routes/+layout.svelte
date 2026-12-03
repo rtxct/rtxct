@@ -4,18 +4,14 @@
 	import type { LayoutProps } from './$types';
 
 	import { onMount } from 'svelte';
-	import { i18n } from '#lib/i18n.svelte.ts';
-	import { theme } from '#lib/theme.svelte.ts';
-
-	import Cursor from '#lib/components/cursor.svelte';
-	import Effect from '#lib/components/effect.svelte';
+	import Cursor from '#lib/components/cursor/cursor.svelte';
+	import Effect from '#lib/components/effect/effect.svelte';
 	import Footer from '#lib/components/footer/footer.svelte';
-	import Navbar from '#lib/components/header/navbar.svelte';
+	import Navbar from '#lib/components/header/navbar/navbar.svelte';
+	import { initializeApp } from './logic/app-init.ts';
+	import './styles/app-shell.css';
 
-	onMount(() => {
-		theme.init();
-		i18n.init();
-	});
+	onMount(initializeApp);
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -34,9 +30,3 @@
 	</div>
 	<Footer />
 </div>
-
-<style>
-	.app-shell {
-		min-height: 100dvh;
-	}
-</style>

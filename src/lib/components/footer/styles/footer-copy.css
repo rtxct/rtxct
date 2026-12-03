@@ -1,0 +1,12 @@
+.footer-copy {
+	color: var(--color-text-secondary);
+	font-size: 0.8rem;
+	letter-spacing: 0.02em;
+	transition: color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.footer-copy {
+		transition: none;
+	}
+}
