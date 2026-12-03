@@ -74,9 +74,12 @@ Always use **`yarn`** — **never `npm`**.
     │   │   │   └── item.svelte         # Reusable L-corner-bordered content frame (`children` snippet)
     │   │   ├── footer/
     │   │   │   └── footer.svelte       # Global centered copyright footer
-    │   │   └── header/
-    │   │       ├── navbar.svelte       # Global header navigation bar
-    │   │       └── selector.svelte     # Reusable circular button + vertical dropdown selector
+    │   │   ├── header/
+    │   │   │   ├── navbar.svelte       # Global header navigation bar
+    │   │   │   └── selector.svelte     # Reusable circular button + vertical dropdown selector
+    │   │   └── utils/
+    │   │       ├── button.svelte       # Reusable theme-aware action/submit button (`variant`, `children`)
+    │   │       └── filter.svelte       # Reusable rounded search filter input (`value` bindable)
     │   ├── locales/
     │   │   ├── en_US.locale.json       # English (US) translations
     │   │   └── pt_BR.locale.json       # Portuguese (BR) translations
@@ -90,9 +93,12 @@ Always use **`yarn`** — **never `npm`**.
         ├── +layout.svelte              # Root layout: theme.init(), <Effect />, <Cursor />, <Navbar />, <Footer />, {@render children()}
         ├── +page.svelte                # Home route (`/`)
         ├── projects/
-        │   └── +page.svelte            # Projects route (`/projects`)
+        │   ├── +page.svelte            # Projects route (`/projects`) importing project-1..9
+        │   └── project-{1..9}.svelte   # Isolated project card components wrapping `<Item compact>`
         └── contact/
-            └── +page.svelte            # Contact route (`/contact`)
+            ├── +page.svelte            # Contact route (`/contact`) importing socials and form
+            ├── form.svelte             # Isolated contact form panel (Name, Contact, Message, Submit)
+            └── socials.svelte          # Isolated socials panel wrapping `<Item compact>` + WhatsApp button
 ```
 
 ### Path Aliases
@@ -175,7 +181,7 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 
 ### 4.6 Reusable Body Item & Home Carousel (`src/lib/components/body/item.svelte`, `src/lib/home-typing.svelte.ts`, `src/routes/+page.svelte`)
 
-- `src/lib/components/body/item.svelte` is a reusable layout container (`Props`: optional `children` `Snippet`, `class`, and `contentClass`) that draws L-shaped corner borders at the **top-left** (`::before`) and **bottom-right** (`::after`) in `--color-text-primary` around an inner `.body-item-content` `<div>` capable of wrapping arbitrary text, images, or composite layouts. On the first mount after a page reload (guarded by module-level `hasPlayedIntro`), the corner bars stay hidden (`intro-waiting`) until fonts and body content have loaded (`document.fonts.ready` + `220ms`), then slowly fade in from the same `--corner-offset` (`12px` on desktop/tablet, `8px` on mobile) diagonal distance into place (`1.1s`, `cubic-bezier(0.25, 0.8, 0.25, 1)`); once done, hovering smoothly shifts them diagonally outward by `--corner-offset`, respecting `prefers-reduced-motion`. Responsive paddings adjust cleanly at `<= 991.98px` and `<= 767.98px`.
+- `src/lib/components/body/item.svelte` is a reusable layout container (`Props`: optional `children` `Snippet`, `class`, `contentClass`, and `compact` boolean) that draws L-shaped corner borders at the **top-left** (`::before`) and **bottom-right** (`::after`) in `--color-text-primary` around an inner `.body-item-content` `<div>` capable of wrapping arbitrary text, images, or composite layouts. When `compact` is enabled (such as in grid cards), `.body-item.compact` switches to full-height flex stretching (`height: 100%; padding: 0.9rem; --corner-offset: 8px;`) with scaled corner bars while keeping the same intro fade-in (`hasPlayedIntro`, `document.fonts.ready` + `220ms`, `1.1s`) and diagonal hover movement. Responsive paddings adjust cleanly at `<= 991.98px` and `<= 767.98px`.
 - `src/lib/home-typing.svelte.ts` manages per-slide live typewriter state (`started`, `chars`, `done`, `nextTickAt`) keyed by `slide.id` at module scope so progress resets on full browser reload while surviving SPA navigation:
   - `homeTyping.startSlide(id)` starts a slide once (`prefers-reduced-motion: reduce` marks it immediately `done`); visiting another slide starts that slide while previously started slides continue advancing independently in a single shared `requestAnimationFrame` loop that stops automatically once all started slides finish.
   - `homeTyping.skipSlide(id)` immediately finishes only the specified slide.
@@ -202,6 +208,19 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - On mobile (`< 768px`), displays `.footer-internals` (`i18n.t.navbar.internals`) centered directly above the copyright text (hidden at `>= 768px` where `Internals` stays in `.site-header`).
 - Centers `<p class="footer-copy">` inside `<footer class="site-footer">` displaying the localized copyright statement (`© {year} {i18n.t.footer.owner}. {i18n.t.footer.rights}`) for `"rtxct"` sourced from `en_US.locale.json` and `pt_BR.locale.json`.
 - Uses `--color-text-secondary` with a `color 0.3s ease` theme transition (disabled under `prefers-reduced-motion: reduce`) and zero hardcoded strings or colors.
+
+### 4.9 Reusable Filter & Projects Route (`src/lib/components/utils/filter.svelte`, `src/routes/projects/+page.svelte`, `src/routes/projects/project-*.svelte`)
+
+- `src/lib/components/utils/filter.svelte` is a reusable search/filter input bar (`value = $bindable('')`, `placeholder`, `ariaLabel`, optional `clearAriaLabel`, optional `class`) featuring a magnifying-glass SVG icon, clean borderless `<input type="search">` inside a `--color-background-surface` / `--color-border-subtle` container (highlighting `--color-accent-primary` on `:focus-within`), and a clear button shown while `value.length > 0`.
+- `src/routes/projects/project-1.svelte` through `project-9.svelte` are 9 isolated mock project components wrapping `<Item compact>` around rounded surface cards (`.project-card`) with varied visual previews (SVG graphs/diagrams, theme token swatches, diff bars, and editorial text layouts) strictly driven by `--color-*` variables and `i18n.t.projects.items.projectN`.
+- `src/routes/projects/+page.svelte` mounts `<Filter bind:value={query} ... />` centered above a responsive grid (`3` columns desktop, `2` columns tablet `<= 991.98px`, `1` column mobile `<= 767.98px`), filters projects accent-insensitively across localized `title`, `category`, `description`, and `tags` (`<entry.component />`), and displays a localized empty state with a reset button when no cards match.
+
+### 4.10 Reusable Button & Contact Route (`src/lib/components/utils/button.svelte`, `src/routes/contact/+page.svelte`, `socials.svelte`, `form.svelte`)
+
+- `src/lib/components/utils/button.svelte` is a reusable button component (`children`, `type`, `variant: 'default' | 'primary'`, `disabled`, `ariaLabel`, `class`, `onclick`) styled with `--color-background-surface` / `--color-border-subtle` (`default`) or `--color-accent-primary` / `--color-text-on-accent` (`primary`, hovering to `--color-accent-hover`), scale feedback, and `prefers-reduced-motion` support.
+- `src/routes/contact/socials.svelte` isolates the left panel: wraps `<Item compact>` around a rounded surface card (`.socials-card`) displaying centered `Socials` mock handles (LinkedIn, GitHub) at top and `Direct Contact` with a `<Button type="button">{social.whatsapp}</Button>` anchored at the bottom via `mt-auto` (UI-only mock button without redirect logic).
+- `src/routes/contact/form.svelte` isolates the right panel: renders controlled `$state` fields (`Name`, `Contact`, `Message` textarea) with right-aligned labels (`left`-aligned on mobile `< 768px`) and a centered `<Button type="submit" variant="primary">{labels.submit}</Button>`, preventing default submission cleanly as a UI-only mock form.
+- `src/routes/contact/+page.svelte` arranges `<Socials />` and `<Form />` inside a centered responsive CSS Grid (2 columns desktop `>= 992px`, tightened 2 columns tablet `<= 991.98px`, single stacked column mobile `<= 767.98px`), sourced strictly from `i18n.t.contact` and `--color-*` theme variables.
 
 ---
 

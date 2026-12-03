@@ -9,11 +9,12 @@
 		children?: Snippet;
 		class?: string;
 		contentClass?: string;
+		compact?: boolean;
 	}
 
 	type IntroPhase = 'waiting' | 'entering' | 'done';
 
-	let { children, class: className = '', contentClass = '' }: Props = $props();
+	let { children, class: className = '', contentClass = '', compact = false }: Props = $props();
 
 	const initialPhase: IntroPhase =
 		typeof window === 'undefined'
@@ -66,6 +67,7 @@
 
 <div
 	class={`body-item ${className}`.trim()}
+	class:compact
 	class:intro-waiting={introPhase === 'waiting'}
 	class:intro-entering={introPhase === 'entering'}
 >
@@ -143,6 +145,26 @@
 
 	.body-item-content {
 		width: 100%;
+	}
+
+	.body-item.compact {
+		--corner-offset: 8px;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		padding: 0.9rem;
+	}
+
+	.body-item.compact::before,
+	.body-item.compact::after {
+		width: min(48%, 9rem);
+		height: 2.25rem;
+	}
+
+	.body-item.compact .body-item-content {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
 	}
 
 	@media (max-width: 991.98px) {

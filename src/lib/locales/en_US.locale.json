@@ -55,5 +55,93 @@
 	"footer": {
 		"owner": "rtxct",
 		"rights": "All rights reserved."
+	},
+	"projects": {
+		"filterPlaceholder": "Filter",
+		"filterAriaLabel": "Filter projects",
+		"clearFilter": "Clear filter",
+		"sectionAriaLabel": "Projects",
+		"empty": "No projects match your filter.",
+		"items": {
+			"project1": {
+				"title": "ShellPulse",
+				"category": "CLI / Systems",
+				"description": "Zero-dependency terminal profiler measuring frame latency and worker allocation across interactive shell pipelines.",
+				"tags": ["Rust", "Linux", "CLI"]
+			},
+			"project2": {
+				"title": "KromaTokens",
+				"category": "Design System",
+				"description": "Semantic theme compiler turning warm JSON color scales into typed CSS custom properties for dark and light modes.",
+				"tags": ["CSS", "Tokens", "Theming"]
+			},
+			"project3": {
+				"title": "VelaRouter",
+				"category": "Web / Runtime",
+				"description": "Minimalist Svelte 5 state helper for predictable route indicators, scroll states, and non-blocking view transitions.",
+				"tags": ["Svelte 5", "TypeScript", "Routing"]
+			},
+			"project4": {
+				"title": "GlyphGrid",
+				"category": "Canvas / Graphics",
+				"description": "HiDPI canvas field anchoring ambient dot matrices with soft pointer falloff and reduced-motion safeguards.",
+				"tags": ["Canvas", "HiDPI", "Motion"]
+			},
+			"project5": {
+				"title": "DraftLock",
+				"category": "UI / Typography",
+				"description": "Layout-locked typewriter primitive that streams multi-slide copy without vertical reflow or focus loss.",
+				"tags": ["TypeScript", "rAF", "A11y"]
+			},
+			"project6": {
+				"title": "PatchLog",
+				"category": "DevTools",
+				"description": "Lightweight workspace hook enforcing structured modification logs and diff hygiene on every repository change.",
+				"tags": ["Tooling", "Markdown", "Git"]
+			},
+			"project7": {
+				"title": "TracePipe",
+				"category": "Linux / Kernel",
+				"description": "Compact socket and pipe latency inspector built for debugging sandboxed local IPC channels in real time.",
+				"tags": ["C", "IPC", "Tracing"]
+			},
+			"project8": {
+				"title": "BibataSVG",
+				"category": "UI / Motion",
+				"description": "Hardware-free custom vector cursor driven by angular spring interpolation and interactive surface detection.",
+				"tags": ["SVG", "Animation", "UX"]
+			},
+			"project9": {
+				"title": "LocaleSync",
+				"category": "i18n / Build",
+				"description": "Static key-tree validator verifying strict structural parity across bilingual JSON translation dictionaries.",
+				"tags": ["i18n", "JSON", "Vite"]
+			}
+		}
+	},
+	"contact": {
+		"aria": {
+			"section": "Contact",
+			"socials": "Social profiles and direct contact",
+			"form": "Contact form"
+		},
+		"socials": {
+			"title": "Socials",
+			"linkedinLabel": "LinkedIn",
+			"linkedinHandle": "linkedin.com/in/rtxct",
+			"githubLabel": "GitHub",
+			"githubHandle": "github.com/rtxct",
+			"directTitle": "Direct Contact",
+			"whatsapp": "WhatsApp"
+		},
+		"form": {
+			"nameLabel": "Name",
+			"namePlaceholder": "Your name",
+			"contactLabel": "Contact",
+			"contactPlaceholder": "Email or handle",
+			"messageLabel": "Message",
+			"messagePlaceholder": "Write your message...",
+			"submit": "Submit"
+		}
 	}
 }

@@ -55,5 +55,93 @@
 	"footer": {
 		"owner": "rtxct",
 		"rights": "Todos os direitos reservados."
+	},
+	"projects": {
+		"filterPlaceholder": "Filtrar",
+		"filterAriaLabel": "Filtrar projetos",
+		"clearFilter": "Limpar filtro",
+		"sectionAriaLabel": "Projetos",
+		"empty": "Nenhum projeto corresponde ao filtro.",
+		"items": {
+			"project1": {
+				"title": "ShellPulse",
+				"category": "CLI / Sistemas",
+				"description": "Profiler de terminal sem dependências para medir latência de quadros e alocação em pipelines interativos.",
+				"tags": ["Rust", "Linux", "CLI"]
+			},
+			"project2": {
+				"title": "KromaTokens",
+				"category": "Design System",
+				"description": "Compilador semântico que transforma escalas JSON em variáveis CSS tipadas para modos escuro e claro.",
+				"tags": ["CSS", "Tokens", "Temas"]
+			},
+			"project3": {
+				"title": "VelaRouter",
+				"category": "Web / Runtime",
+				"description": "Utilitário enxuto em Svelte 5 para indicadores de rota previsíveis, rolagem e transições assíncronas.",
+				"tags": ["Svelte 5", "TypeScript", "Rotas"]
+			},
+			"project4": {
+				"title": "GlyphGrid",
+				"category": "Canvas / Gráficos",
+				"description": "Campo HiDPI em canvas com grade de pontos ambiente, resposta suave ao cursor e suporte a movimento reduzido.",
+				"tags": ["Canvas", "HiDPI", "Movimento"]
+			},
+			"project5": {
+				"title": "DraftLock",
+				"category": "UI / Tipografia",
+				"description": "Primitiva de digitação com altura travada que exibe múltiplos slides sem saltos visuais de layout.",
+				"tags": ["TypeScript", "rAF", "Acessibilidade"]
+			},
+			"project6": {
+				"title": "PatchLog",
+				"category": "DevTools",
+				"description": "Ferramenta leve para padronizar registros de modificação e manter histórico técnico claro no repositório.",
+				"tags": ["Tooling", "Markdown", "Git"]
+			},
+			"project7": {
+				"title": "TracePipe",
+				"category": "Linux / Kernel",
+				"description": "Inspetor compacto de latência para sockets e pipes projetado para depurar canais IPC locais em tempo real.",
+				"tags": ["C", "IPC", "Tracing"]
+			},
+			"project8": {
+				"title": "BibataSVG",
+				"category": "UI / Movimento",
+				"description": "Cursor vetorial animado por interpolação angular e detecção automática de elementos interativos.",
+				"tags": ["SVG", "Animação", "UX"]
+			},
+			"project9": {
+				"title": "LocaleSync",
+				"category": "i18n / Build",
+				"description": "Validador estático de chaves que garante paridade estrutural estrita entre dicionários JSON bilíngues.",
+				"tags": ["i18n", "JSON", "Vite"]
+			}
+		}
+	},
+	"contact": {
+		"aria": {
+			"section": "Contato",
+			"socials": "Redes sociais e contato direto",
+			"form": "Formulário de contato"
+		},
+		"socials": {
+			"title": "Redes Sociais",
+			"linkedinLabel": "LinkedIn",
+			"linkedinHandle": "linkedin.com/in/rtxct",
+			"githubLabel": "GitHub",
+			"githubHandle": "github.com/rtxct",
+			"directTitle": "Contato Direto",
+			"whatsapp": "WhatsApp"
+		},
+		"form": {
+			"nameLabel": "Nome",
+			"namePlaceholder": "Seu nome",
+			"contactLabel": "Contato",
+			"contactPlaceholder": "E-mail ou usuário",
+			"messageLabel": "Mensagem",
+			"messagePlaceholder": "Escreva sua mensagem...",
+			"submit": "Enviar"
+		}
 	}
 }
