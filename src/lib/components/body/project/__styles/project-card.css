@@ -8,9 +8,11 @@
 		background-color 0.25s ease;
 }
 
-.project-card:hover {
-	border-color: var(--color-border-strong);
-	background-color: var(--color-background-elevated);
+@media (hover: hover) and (pointer: fine) {
+	.project-card:hover {
+		border-color: var(--color-border-strong);
+		background-color: var(--color-background-elevated);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

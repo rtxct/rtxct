@@ -9,13 +9,15 @@
 		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.footer-internals:hover {
-	color: var(--color-text-primary);
-	transform: scale(1.06);
-}
-
 .footer-internals:active {
 	transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.footer-internals:hover {
+		color: var(--color-text-primary);
+		transform: scale(1.06);
+	}
 }
 
 @media (max-width: 767.98px) {
@@ -23,6 +25,11 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+	}
+
+	.footer-internals:hover,
+	.footer-internals:active {
+		transform: none;
 	}
 }
 

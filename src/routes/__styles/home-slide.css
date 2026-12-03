@@ -78,15 +78,17 @@
 		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.skip-btn:hover {
-	color: var(--color-accent-primary);
-	border-color: var(--color-accent-primary);
-	background-color: var(--color-accent-tint);
-	transform: scale(1.06);
-}
-
 .skip-btn:active {
 	transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.skip-btn:hover {
+		color: var(--color-accent-primary);
+		border-color: var(--color-accent-primary);
+		background-color: var(--color-accent-tint);
+		transform: scale(1.06);
+	}
 }
 
 @media (max-width: 767.98px) {
@@ -102,6 +104,11 @@
 	.slide-text {
 		font-size: 0.9rem;
 		line-height: 1.7;
+	}
+
+	.skip-btn:hover,
+	.skip-btn:active {
+		transform: none;
 	}
 }
 

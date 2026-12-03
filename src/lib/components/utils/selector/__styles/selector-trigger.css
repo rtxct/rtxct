@@ -30,19 +30,30 @@
 		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.selector-trigger:hover,
 .selector-trigger.is-open {
 	color: var(--color-accent-primary);
 	border-color: var(--color-accent-primary);
 	background-color: var(--color-accent-tint);
 }
 
-.selector-trigger:hover {
-	transform: scale(1.08);
-}
-
 .selector-trigger:active {
 	transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.selector-trigger:hover {
+		color: var(--color-accent-primary);
+		border-color: var(--color-accent-primary);
+		background-color: var(--color-accent-tint);
+		transform: scale(1.08);
+	}
+}
+
+@media (max-width: 767.98px) {
+	.selector-trigger:hover,
+	.selector-trigger:active {
+		transform: none;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

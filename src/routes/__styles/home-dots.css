@@ -13,18 +13,27 @@
 		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.home-dot:hover {
-	border-color: var(--color-text-primary);
-	transform: scale(1.2);
-}
-
 .home-dot:active {
 	transform: scale(0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.home-dot:hover {
+		border-color: var(--color-text-primary);
+		transform: scale(1.2);
+	}
 }
 
 .home-dot.active {
 	border-color: var(--color-accent-primary);
 	background-color: var(--color-accent-primary);
+}
+
+@media (max-width: 767.98px) {
+	.home-dot:hover,
+	.home-dot:active {
+		transform: none;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

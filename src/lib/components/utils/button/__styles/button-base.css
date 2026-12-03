@@ -17,13 +17,6 @@
 		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ui-btn:hover:not(:disabled) {
-	color: var(--color-accent-primary);
-	border-color: var(--color-accent-primary);
-	background-color: var(--color-accent-tint);
-	transform: scale(1.04);
-}
-
 .ui-btn:active:not(:disabled) {
 	transform: scale(0.96);
 }
@@ -35,6 +28,22 @@
 
 .ui-btn:disabled {
 	opacity: 0.55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.ui-btn:hover:not(:disabled) {
+		color: var(--color-accent-primary);
+		border-color: var(--color-accent-primary);
+		background-color: var(--color-accent-tint);
+		transform: scale(1.04);
+	}
+}
+
+@media (max-width: 767.98px) {
+	.ui-btn:hover:not(:disabled),
+	.ui-btn:active:not(:disabled) {
+		transform: none;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

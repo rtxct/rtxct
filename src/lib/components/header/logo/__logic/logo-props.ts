@@ -1,4 +1,4 @@
 export interface LogoProps {
 	centered?: boolean;
-	onclick?: () => void;
+	onclick?: (event: MouseEvent) => void;
 }

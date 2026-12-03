@@ -9,13 +9,22 @@
 		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.header-internals:hover {
-	color: var(--color-text-primary);
-	transform: scale(1.06);
-}
-
 .header-internals:active {
 	transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.header-internals:hover {
+		color: var(--color-text-primary);
+		transform: scale(1.06);
+	}
+}
+
+@media (max-width: 767.98px) {
+	.header-internals:hover,
+	.header-internals:active {
+		transform: none;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

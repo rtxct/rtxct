@@ -22,15 +22,24 @@
 		transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.empty-reset:hover {
-	color: var(--color-accent-primary);
-	border-color: var(--color-accent-primary);
-	background-color: var(--color-accent-tint);
-	transform: scale(1.05);
-}
-
 .empty-reset:active {
 	transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.empty-reset:hover {
+		color: var(--color-accent-primary);
+		border-color: var(--color-accent-primary);
+		background-color: var(--color-accent-tint);
+		transform: scale(1.05);
+	}
+}
+
+@media (max-width: 767.98px) {
+	.empty-reset:hover,
+	.empty-reset:active {
+		transform: none;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

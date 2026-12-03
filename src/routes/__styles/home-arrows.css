@@ -10,18 +10,25 @@
 		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.home-arrow-btn:hover {
-	color: var(--color-accent-primary);
-	transform: scale(1.12);
-}
-
 .home-arrow-btn:active {
 	transform: scale(0.92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.home-arrow-btn:hover {
+		color: var(--color-accent-primary);
+		transform: scale(1.12);
+	}
 }
 
 @media (max-width: 767.98px) {
 	.home-arrow-btn {
 		padding: 0.75rem;
+	}
+
+	.home-arrow-btn:hover,
+	.home-arrow-btn:active {
+		transform: none;
 	}
 }
 

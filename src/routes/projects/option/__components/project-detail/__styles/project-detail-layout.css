@@ -30,13 +30,15 @@
 		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.project-detail-back:hover {
-	color: var(--color-accent-primary);
-	transform: translateX(-2px) scale(1.06);
-}
-
 .project-detail-back:active {
 	transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.project-detail-back:hover {
+		color: var(--color-accent-primary);
+		transform: translateX(-2px) scale(1.06);
+	}
 }
 
 .project-detail-heading {
@@ -65,6 +67,11 @@
 
 	.project-detail-header {
 		gap: 0.5rem;
+	}
+
+	.project-detail-back:hover,
+	.project-detail-back:active {
+		transform: none;
 	}
 }
 

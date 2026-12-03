@@ -4,20 +4,31 @@
 }
 
 .mobile-drawer-toggle {
-	padding: 0.45rem 0.9rem;
+	min-width: 4.5rem;
+	height: 2.5rem;
+	padding: 0.5rem 1.75rem;
 	color: var(--color-text-secondary);
 	transition:
 		color 0.2s ease,
 		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mobile-drawer-toggle:hover {
-	color: var(--color-accent-primary);
-	transform: scale(1.1);
-}
-
 .mobile-drawer-toggle:active {
 	transform: scale(0.92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.mobile-drawer-toggle:hover {
+		color: var(--color-accent-primary);
+		transform: scale(1.1);
+	}
+}
+
+@media (max-width: 767.98px) {
+	.mobile-drawer-toggle:hover,
+	.mobile-drawer-toggle:active {
+		transform: none;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

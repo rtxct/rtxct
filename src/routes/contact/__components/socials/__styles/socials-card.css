@@ -10,8 +10,10 @@
 		background-color 0.25s ease;
 }
 
-.socials-card:hover {
-	border-color: var(--color-border-strong);
+@media (hover: hover) and (pointer: fine) {
+	.socials-card:hover {
+		border-color: var(--color-border-strong);
+	}
 }
 
 @media (max-width: 767.98px) {

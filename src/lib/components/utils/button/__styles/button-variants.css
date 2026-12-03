@@ -4,8 +4,10 @@
 	color: var(--color-text-on-accent);
 }
 
-.ui-btn.primary:hover:not(:disabled) {
-	border-color: var(--color-accent-hover);
-	background-color: var(--color-accent-hover);
-	color: var(--color-text-on-accent);
+@media (hover: hover) and (pointer: fine) {
+	.ui-btn.primary:hover:not(:disabled) {
+		border-color: var(--color-accent-hover);
+		background-color: var(--color-accent-hover);
+		color: var(--color-text-on-accent);
+	}
 }

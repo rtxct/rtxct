@@ -4,7 +4,7 @@
 	import type { LayoutProps } from './$types';
 
 	import { onMount } from 'svelte';
-	import { onNavigate } from '$app/navigation';
+	import { beforeNavigate, onNavigate } from '$app/navigation';
 	import Scroll from '#lib/components/body/scroll/scroll.svelte';
 	import Cursor from '#lib/components/cursor/cursor.svelte';
 	import Effect from '#lib/effects/grid/grid.svelte';
@@ -20,6 +20,7 @@
 
 	const pageTransition = createPageTransitionController();
 
+	beforeNavigate((navigation) => pageTransition.prepare(navigation, contentEl));
 	onNavigate((navigation) => pageTransition.run(navigation, contentEl));
 
 	onMount(() => {

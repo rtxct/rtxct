@@ -25,12 +25,14 @@
 	transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.project-slot:hover {
-	transform: scale(1.03);
-}
-
 .project-slot:active {
 	transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.project-slot:hover {
+		transform: scale(1.03);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,5 +67,10 @@
 	.projects-grid {
 		grid-template-columns: 1fr;
 		gap: 1.25rem;
+	}
+
+	.project-slot:hover,
+	.project-slot:active {
+		transform: none;
 	}
 }

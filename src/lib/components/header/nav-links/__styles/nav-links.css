@@ -9,17 +9,26 @@
 		transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.site-nav-link:hover,
 .site-nav-link.active {
 	color: var(--color-text-primary);
 }
 
-.site-nav-link:hover {
-	transform: scale(1.06);
-}
-
 .site-nav-link:active {
 	transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.site-nav-link:hover {
+		color: var(--color-text-primary);
+		transform: scale(1.06);
+	}
+}
+
+@media (max-width: 767.98px) {
+	.site-nav-link:hover,
+	.site-nav-link:active {
+		transform: none;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

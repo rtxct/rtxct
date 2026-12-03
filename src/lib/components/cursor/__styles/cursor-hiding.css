@@ -1,9 +1,5 @@
-* {
-	cursor: none !important;
-}
-
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
 	* {
-		cursor: auto !important;
+		cursor: none !important;
 	}
 }

@@ -19,13 +19,22 @@
 	mask: var(--logo-url) no-repeat center / contain;
 }
 
-.brand-logo:hover {
-	color: var(--color-accent-primary);
-	transform: scale(1.06);
-}
-
 .brand-logo:active {
 	transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.brand-logo:hover {
+		color: var(--color-accent-primary);
+		transform: scale(1.06);
+	}
+}
+
+@media (max-width: 767.98px) {
+	.brand-logo:hover,
+	.brand-logo:active {
+		transform: none;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

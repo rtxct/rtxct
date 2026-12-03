@@ -14,7 +14,7 @@ export interface WanderOffset {
 export interface OrbWanderOptions {
 	isDragging: () => boolean;
 	isVisible: () => boolean;
-	onUpdate: (offset: WanderOffset) => void;
+	onUpdate: (offset: WanderOffset, dtSeconds: number) => void;
 }
 
 /**
@@ -26,7 +26,7 @@ export function startOrbWander({ isDragging, isVisible, onUpdate }: OrbWanderOpt
 		typeof window === 'undefined' ||
 		window.matchMedia('(prefers-reduced-motion: reduce)').matches
 	) {
-		onUpdate({ x: 0, y: 0 });
+		onUpdate({ x: 0, y: 0 }, 0);
 		return () => {};
 	}
 
@@ -67,7 +67,7 @@ export function startOrbWander({ isDragging, isVisible, onUpdate }: OrbWanderOpt
 			y *= clampScale;
 		}
 
-		onUpdate({ x, y });
+		onUpdate({ x, y }, dtSeconds);
 		frameId = window.requestAnimationFrame(tick);
 	};
 

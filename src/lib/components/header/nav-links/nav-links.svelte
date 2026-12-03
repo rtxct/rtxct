@@ -11,7 +11,7 @@
 
 	interface Props {
 		variant?: 'desktop' | 'mobile';
-		onNavigate?: () => void;
+		onNavigate?: (event: MouseEvent, route: NavRoute) => void;
 	}
 
 	let { variant = 'desktop', onNavigate }: Props = $props();
@@ -124,7 +124,7 @@
 			class="site-nav-link mobile-nav-link text-decoration-none"
 			class:active={activeRoute === '/'}
 			aria-current={activeRoute === '/' ? 'page' : undefined}
-			onclick={onNavigate}
+			onclick={(event) => onNavigate?.(event, '/')}
 		>
 			{i18n.t.navbar.home}
 		</a>
@@ -133,7 +133,7 @@
 			class="site-nav-link mobile-nav-link text-decoration-none"
 			class:active={activeRoute === '/projects'}
 			aria-current={activeRoute === '/projects' ? 'page' : undefined}
-			onclick={onNavigate}
+			onclick={(event) => onNavigate?.(event, '/projects')}
 		>
 			{i18n.t.navbar.projects}
 		</a>
@@ -142,7 +142,7 @@
 			class="site-nav-link mobile-nav-link mobile-nav-contact text-decoration-none"
 			class:active={activeRoute === '/contact'}
 			aria-current={activeRoute === '/contact' ? 'page' : undefined}
-			onclick={onNavigate}
+			onclick={(event) => onNavigate?.(event, '/contact')}
 		>
 			{i18n.t.navbar.contact}
 		</a>
