@@ -75,6 +75,7 @@
 				{#key activeIndex}
 					<div
 						class="slide-shell"
+						data-theme-wave-surface
 						in:fly={{ x: direction * 24, duration: getSlideTransitionDuration() }}
 					>
 						<div class="slide-stack">

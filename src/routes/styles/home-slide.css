@@ -1,3 +1,7 @@
+.slide-shell {
+	background-color: var(--color-background-base);
+}
+
 .slide-stack {
 	display: grid;
 	min-height: 14rem;

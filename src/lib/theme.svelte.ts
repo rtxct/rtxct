@@ -22,10 +22,19 @@ export interface ThemeTransitionOrigin {
 	y: number;
 }
 
+const THEME_WAVE_DURATION_MS = 900;
+const THEME_WAVE_EASING = 'cubic-bezier(0.4, 0, 0.2, 1)';
+
+interface SurfaceWaveEntry {
+	waveEl: HTMLDivElement;
+	animation: Animation;
+}
+
 interface ActiveThemeTransition {
 	targetMode: ThemeMode;
 	animation: Animation;
 	waveEl: HTMLDivElement;
+	surfaceWaves: SurfaceWaveEntry[];
 	colorTimer: number | undefined;
 	immediateEls: HTMLElement[];
 }
@@ -61,6 +70,43 @@ function resolveDefaultMode(): ThemeMode {
 let mode = $state<ThemeMode>(resolveDefaultMode());
 let activeTransition: ActiveThemeTransition | null = null;
 
+function mountWaveOverlay(
+	parent: HTMLElement,
+	backgroundColor: string,
+	originX: number,
+	originY: number,
+	endRadius: number,
+	attribute: 'themeWave' | 'themeWaveFill'
+): SurfaceWaveEntry {
+	const waveEl = document.createElement('div');
+	waveEl.dataset[attribute] = 'true';
+	waveEl.setAttribute('aria-hidden', 'true');
+	waveEl.style.backgroundColor = backgroundColor;
+	waveEl.style.clipPath = `circle(0px at ${originX}px ${originY}px)`;
+	parent.appendChild(waveEl);
+
+	const animation = waveEl.animate(
+		[
+			{ clipPath: `circle(0px at ${originX}px ${originY}px)` },
+			{ clipPath: `circle(${endRadius}px at ${originX}px ${originY}px)` }
+		],
+		{
+			duration: THEME_WAVE_DURATION_MS,
+			easing: THEME_WAVE_EASING,
+			fill: 'forwards'
+		}
+	);
+
+	return { waveEl, animation };
+}
+
+function clearWaveOverlays(entries: SurfaceWaveEntry[]): void {
+	for (const entry of entries) {
+		entry.animation.cancel();
+		entry.waveEl.remove();
+	}
+}
+
 function cancelActiveTransition() {
 	if (!activeTransition) return;
 
@@ -75,6 +121,7 @@ function cancelActiveTransition() {
 	}
 	activeTransition.animation.cancel();
 	activeTransition.waveEl.remove();
+	clearWaveOverlays(activeTransition.surfaceWaves);
 	activeTransition = null;
 }
 
@@ -165,6 +212,9 @@ export const theme = {
 		const immediateEls = Array.from(
 			document.querySelectorAll<HTMLElement>('[data-theme-immediate]')
 		);
+		const surfaceEls = Array.from(
+			document.querySelectorAll<HTMLElement>('[data-theme-wave-surface]')
+		);
 
 		const x = origin?.x ?? window.innerWidth / 2;
 		const y = origin?.y ?? window.innerHeight / 2;
@@ -183,29 +233,32 @@ export const theme = {
 			applyCssVars(themes[value].colors, '--color', false, el);
 		}
 
-		const waveEl = document.createElement('div');
-		waveEl.dataset.themeWave = 'true';
-		waveEl.setAttribute('aria-hidden', 'true');
-		waveEl.style.backgroundColor = themes[value].colors.background.base;
-		waveEl.style.clipPath = `circle(0px at ${x}px ${y}px)`;
-		document.body.appendChild(waveEl);
-
-		const animation = waveEl.animate(
-			[
-				{ clipPath: `circle(0px at ${x}px ${y}px)` },
-				{ clipPath: `circle(${endRadius}px at ${x}px ${y}px)` }
-			],
-			{
-				duration: 900,
-				easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
-				fill: 'forwards'
-			}
+		const targetBaseBg = themes[value].colors.background.base;
+		const { waveEl, animation } = mountWaveOverlay(
+			document.body,
+			targetBaseBg,
+			x,
+			y,
+			endRadius,
+			'themeWave'
 		);
+		const surfaceWaves = surfaceEls.map((surfaceEl) => {
+			const rect = surfaceEl.getBoundingClientRect();
+			return mountWaveOverlay(
+				surfaceEl,
+				targetBaseBg,
+				x - rect.left,
+				y - rect.top,
+				endRadius,
+				'themeWaveFill'
+			);
+		});
 
 		const transitionRecord: ActiveThemeTransition = {
 			targetMode: value,
 			animation,
 			waveEl,
+			surfaceWaves,
 			colorTimer: undefined,
 			immediateEls
 		};
@@ -228,6 +281,7 @@ export const theme = {
 				for (const el of transitionRecord.immediateEls) {
 					clearCssVars(themes[value].colors, el);
 				}
+				clearWaveOverlays(transitionRecord.surfaceWaves);
 				waveEl.remove();
 				activeTransition = null;
 			});
