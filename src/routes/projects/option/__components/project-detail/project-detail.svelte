@@ -7,6 +7,7 @@
 	import Modal from '#lib/components/utils/modal/modal.svelte';
 	import type { SelectorOption } from '#lib/components/utils/selector/__logic/selector-types.ts';
 	import Selector from '#lib/components/utils/selector/selector.svelte';
+	import Toast from '#lib/components/utils/toast/toast.svelte';
 	import { i18n } from '#lib/i18n.svelte.ts';
 	import {
 		buildProjectActionOptions,
@@ -30,12 +31,16 @@
 	let { title, overview, details, githubUrl, media }: Props = $props();
 
 	let followModalOpen = $state(false);
+	let shareToastKey = $state(0);
 
 	const actionOptions = $derived(buildProjectActionOptions(i18n.t.projects.detail.actions));
 
-	function handleActionSelect(action: ProjectAction): void {
+	async function handleActionSelect(action: ProjectAction): Promise<void> {
 		if (action === 'share') {
-			void copyProjectRepositoryUrl(githubUrl);
+			const copied = await copyProjectRepositoryUrl(githubUrl);
+			if (copied) {
+				shareToastKey += 1;
+			}
 			return;
 		}
 		followModalOpen = true;
@@ -69,7 +74,9 @@
 					<Selector
 						showAllOptions
 						options={actionOptions}
-						onSelect={handleActionSelect}
+						onSelect={(action: ProjectAction) => {
+							void handleActionSelect(action);
+						}}
 						ariaLabel={i18n.t.projects.detail.aria.actions}
 						title={i18n.t.projects.detail.aria.github}
 					>
@@ -124,3 +131,5 @@
 		followModalOpen = false;
 	}}
 />
+
+<Toast message={i18n.t.projects.detail.shareToast} toastKey={shareToastKey} />

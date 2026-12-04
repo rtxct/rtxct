@@ -77,6 +77,7 @@
 				"share": "Share",
 				"follow": "Follow"
 			},
+			"shareToast": "Repository link copied to clipboard.",
 			"followModal": {
 				"title": "External redirect",
 				"message": "You are about to be redirected to this project's GitHub repository. Do you want to continue?"

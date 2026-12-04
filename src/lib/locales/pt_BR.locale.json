@@ -77,6 +77,7 @@
 				"share": "Compartilhar",
 				"follow": "Seguir"
 			},
+			"shareToast": "Link do repositório copiado para a área de transferência.",
 			"followModal": {
 				"title": "Redirecionamento externo",
 				"message": "Você está prestes a ser redirecionado para o repositório deste projeto no GitHub. Deseja continuar?"
