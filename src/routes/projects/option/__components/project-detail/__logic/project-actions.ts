@@ -11,7 +11,6 @@ const ACTION_ICONS: Record<ProjectAction, string> = {
 
 export interface ProjectActionLabels {
 	share: string;
-	copied: string;
 	follow: string;
 }
 
@@ -20,48 +19,28 @@ export function getProjectActionIconUrl(action: ProjectAction): string {
 }
 
 export function buildProjectActionOptions(
-	labels: ProjectActionLabels,
-	copied: boolean
+	labels: ProjectActionLabels
 ): SelectorOption<ProjectAction>[] {
 	return [
-		{ value: 'share', label: copied ? labels.copied : labels.share },
+		{ value: 'share', label: labels.share },
 		{ value: 'follow', label: labels.follow }
 	];
 }
 
-export async function executeProjectAction(
-	action: ProjectAction,
-	payload: { title: string; githubUrl: string }
-): Promise<'copied' | 'shared' | 'followed' | 'noop'> {
-	if (typeof window === 'undefined') return 'noop';
-
-	if (action === 'follow') {
-		window.open(payload.githubUrl, '_blank', 'noopener,noreferrer');
-		return 'followed';
+export async function copyProjectRepositoryUrl(githubUrl: string): Promise<boolean> {
+	if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
+		return false;
 	}
 
-	if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-		try {
-			await navigator.share({
-				title: payload.title,
-				url: window.location.href
-			});
-			return 'shared';
-		} catch (error) {
-			if (error instanceof DOMException && error.name === 'AbortError') {
-				return 'noop';
-			}
-		}
+	try {
+		await navigator.clipboard.writeText(githubUrl);
+		return true;
+	} catch {
+		return false;
 	}
+}
 
-	if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-		try {
-			await navigator.clipboard.writeText(window.location.href);
-			return 'copied';
-		} catch {
-			return 'noop';
-		}
-	}
-
-	return 'noop';
+export function openProjectRepository(githubUrl: string): void {
+	if (typeof window === 'undefined') return;
+	window.open(githubUrl, '_blank', 'noopener,noreferrer');
 }

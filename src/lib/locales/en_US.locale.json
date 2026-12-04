@@ -75,8 +75,11 @@
 			},
 			"actions": {
 				"share": "Share",
-				"copied": "Copied",
 				"follow": "Follow"
+			},
+			"followModal": {
+				"title": "External redirect",
+				"message": "You are about to be redirected to this project's GitHub repository. Do you want to continue?"
 			}
 		},
 		"items": {
@@ -179,5 +182,10 @@
 			"description": "Try again later.",
 			"codeLabel": "Error 500"
 		}
+	},
+	"modal": {
+		"ok": "Ok",
+		"cancel": "Cancel",
+		"close": "Close"
 	}
 }

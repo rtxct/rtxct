@@ -75,8 +75,11 @@
 			},
 			"actions": {
 				"share": "Compartilhar",
-				"copied": "Copiado",
 				"follow": "Seguir"
+			},
+			"followModal": {
+				"title": "Redirecionamento externo",
+				"message": "Você está prestes a ser redirecionado para o repositório deste projeto no GitHub. Deseja continuar?"
 			}
 		},
 		"items": {
@@ -179,5 +182,10 @@
 			"description": "Tente novamente mais tarde.",
 			"codeLabel": "Erro 500"
 		}
+	},
+	"modal": {
+		"ok": "Ok",
+		"cancel": "Cancelar",
+		"close": "Fechar"
 	}
 }

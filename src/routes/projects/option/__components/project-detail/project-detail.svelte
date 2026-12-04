@@ -1,16 +1,18 @@
 <script lang="ts">
-	import { onDestroy, type Snippet } from 'svelte';
+	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
 	import githubIcon from '#lib/assets/github.svg';
 	import Item from '#lib/components/body/item/item.svelte';
 	import Arrow from '#lib/components/utils/arrow/arrow.svelte';
+	import Modal from '#lib/components/utils/modal/modal.svelte';
 	import type { SelectorOption } from '#lib/components/utils/selector/__logic/selector-types.ts';
 	import Selector from '#lib/components/utils/selector/selector.svelte';
 	import { i18n } from '#lib/i18n.svelte.ts';
 	import {
 		buildProjectActionOptions,
-		executeProjectAction,
+		copyProjectRepositoryUrl,
 		getProjectActionIconUrl,
+		openProjectRepository,
 		type ProjectAction
 	} from './__logic/project-actions.ts';
 	import './__styles/project-detail-layout.css';
@@ -27,30 +29,21 @@
 
 	let { title, overview, details, githubUrl, media }: Props = $props();
 
-	let copied = $state(false);
-	let copiedTimer: number | undefined;
+	let followModalOpen = $state(false);
 
-	const actionOptions = $derived(buildProjectActionOptions(i18n.t.projects.detail.actions, copied));
+	const actionOptions = $derived(buildProjectActionOptions(i18n.t.projects.detail.actions));
 
-	async function handleActionSelect(action: ProjectAction): Promise<void> {
-		const outcome = await executeProjectAction(action, { title, githubUrl });
-		if (outcome === 'copied') {
-			copied = true;
-			if (copiedTimer !== undefined) {
-				window.clearTimeout(copiedTimer);
-			}
-			copiedTimer = window.setTimeout(() => {
-				copied = false;
-				copiedTimer = undefined;
-			}, 1800);
+	function handleActionSelect(action: ProjectAction): void {
+		if (action === 'share') {
+			void copyProjectRepositoryUrl(githubUrl);
+			return;
 		}
+		followModalOpen = true;
 	}
 
-	onDestroy(() => {
-		if (copiedTimer !== undefined) {
-			window.clearTimeout(copiedTimer);
-		}
-	});
+	function handleConfirmFollow(): void {
+		openProjectRepository(githubUrl);
+	}
 </script>
 
 <main class="project-detail-page d-flex flex-column align-items-center px-3 px-md-4">
@@ -76,9 +69,7 @@
 					<Selector
 						showAllOptions
 						options={actionOptions}
-						onSelect={(action: ProjectAction) => {
-							void handleActionSelect(action);
-						}}
+						onSelect={handleActionSelect}
 						ariaLabel={i18n.t.projects.detail.aria.actions}
 						title={i18n.t.projects.detail.aria.github}
 					>
@@ -121,3 +112,15 @@
 		</div>
 	</article>
 </main>
+
+<Modal
+	open={followModalOpen}
+	title={i18n.t.projects.detail.followModal.title}
+	message={i18n.t.projects.detail.followModal.message}
+	primary={i18n.t.modal.ok}
+	secondary={i18n.t.modal.cancel}
+	callback={handleConfirmFollow}
+	onClose={() => {
+		followModalOpen = false;
+	}}
+/>

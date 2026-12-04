@@ -118,6 +118,7 @@ Always use **`yarn`** — **never `npm`**.
     │   │       ├── button/                 # button.svelte + __logic/button-types.ts + __styles/
     │   │       ├── filter/                 # filter.svelte + __logic/filter-helpers.ts + __styles/
     │   │       ├── input/                  # input.svelte (`kind: 'input' | 'message'`) + __logic/ + __styles/
+    │   │       ├── modal/                  # modal.svelte (`open`, `callback`, `onClose`) + __logic/ + __styles/
     │   │       └── selector/               # selector.svelte + __logic/ + __styles/
     │   ├── effects/
     │   │   ├── grid/
@@ -244,7 +245,7 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - `src/lib/components/utils/filter/filter.svelte` (`__logic/filter-helpers.ts`, `__styles/`: `filter-field.css`, `filter-clear.css`) provides a reusable bindable search input with search icon and clear button.
 - `src/routes/projects/__components/project-1/` through `project-9/` each isolate `<Project>` composition plus their own `__logic/` data/config and `__styles/` preview rules (`project-1.svelte` links to `/projects/option/project-1`).
 - `src/routes/projects/+page.svelte` (`__logic/`: `projects-registry.ts`, `projects-filter.ts`; `__styles/`: `projects-layout.css`, `projects-empty.css`) mounts `<Filter>` above a responsive 3/2/1-column grid of `project-1`..`project-9`.
-- `src/routes/projects/option/__components/project-detail/project-detail.svelte` (`__logic/project-actions.ts`, `__styles/`: `project-detail-layout.css`, `project-detail-actions.css`, `project-detail-content.css`) implements the centered project detail header (left `<Arrow direction="left" />` back to `/projects`, center `<h1>`, right `github.svg` `<Selector align="end" showAllOptions>` with `share` and `follow` actions), top/bottom copy paragraphs, and an empty 16:9 `<Item>` media frame (`src/routes/projects/option/project-1/+page.svelte` renders Project 1).
+- `src/routes/projects/option/__components/project-detail/project-detail.svelte` (`__logic/project-actions.ts`, `__styles/`: `project-detail-layout.css`, `project-detail-actions.css`, `project-detail-content.css`) implements the centered project detail header (left `<Arrow direction="left" />` back to `/projects`, center `<h1>` + `github.svg` `<Selector showAllOptions>` where `share` copies the GitHub repo URL to clipboard and `follow` confirms via `<Modal>` before redirecting), top/bottom copy paragraphs, and an empty 16:9 `<Item>` media frame (`src/routes/projects/option/project-1/+page.svelte` renders Project 1).
 
 ### 4.10 Reusable Button, Input & Contact Route (`src/lib/components/utils/button/`, `src/lib/components/utils/input/`, `src/routes/contact/`)
 
