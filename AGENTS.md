@@ -75,6 +75,7 @@ Always use **`yarn`** — **never `npm`**.
     │   │   ├── logo.svg                # Brand SVG logo (viewBox="0 0 385 130", stroke="currentColor")
     │   │   ├── moon.svg                # Dark theme moon icon (`24x24`)
     │   │   ├── palette.svg             # Generic fallback theme icon (`24x24`)
+    │   │   ├── profiles/               # Theme-aware contact portraits (`profile-black.jpeg`, `profile-sepia.jpeg`, `profile-white.jpeg`)
     │   │   ├── project-1-axis.svg      # Project 1 telemetry chart axis layer (`180x68`)
     │   │   ├── project-1-chart.svg     # Project 1 telemetry chart accent line/nodes (`180x68`)
     │   │   ├── project-4-dots-accent.svg # Project 4 particle grid accent center dots (`180x68`)
@@ -153,6 +154,7 @@ Always use **`yarn`** — **never `npm`**.
             ├── +page.svelte            # Contact route (`/contact`)
             ├── __components/
             │   ├── form/               # form.svelte + __logic/contact-form.ts + __styles/contact-form.css
+            │   ├── profile/            # profile.svelte + __logic/profile-image.ts + __styles/contact-profile.css (theme-aware circular backdrop)
             │   └── socials/            # socials.svelte + __logic/socials-links.ts + __styles/
             └── __styles/contact-layout.css
 ```
@@ -250,7 +252,8 @@ Always prefer `#lib/...` when importing from `src/lib/`.
 - `src/lib/components/utils/input/input.svelte` (`__logic/input-types.ts`, `__styles/`: `input-label.css`, `input-control.css`) provides a reusable typed form field (`kind: 'input' | 'message'`, `inputType`, `labelAlign: 'left' | 'right'`, bindable `value`).
 - `src/routes/contact/__components/socials/socials.svelte` (`__logic/socials-links.ts`, `__styles/`: `socials-card.css`, `socials-list.css`) isolates `<Item compact>` with mock LinkedIn/GitHub entries and a bottom WhatsApp `<Button>`.
 - `src/routes/contact/__components/form/form.svelte` (`__logic/contact-form.ts`, `__styles/contact-form.css`) isolates `<Input kind="input">` (`Name`, `Contact`), `<Input kind="message">` (`Message`), and submit `<Button variant="primary">` as a UI-only mock form.
-- `src/routes/contact/+page.svelte` (`__styles/contact-layout.css`) arranges `<Socials />` and `<Form />` in a responsive 2-column / 1-column mobile grid.
+- `src/routes/contact/__components/profile/profile.svelte` (`__logic/profile-image.ts`, `__styles/contact-profile.css`) switches smoothly between `#lib/assets/profiles/profile-sepia.jpeg`, `profile-black.jpeg`, and `profile-white.jpeg` based on `theme.mode` inside a centered circular backdrop behind the contact panels.
+- `src/routes/contact/+page.svelte` (`__styles/contact-layout.css`) arranges `<Profile />`, `<Socials />`, and `<Form />` in an isolated stacking context with a responsive 2-column / 1-column mobile grid.
 
 ### 4.11 Error Pages (`src/routes/+error.svelte`)
 

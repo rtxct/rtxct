@@ -142,7 +142,8 @@
 		"aria": {
 			"section": "Contact",
 			"socials": "Social profiles and direct contact",
-			"form": "Contact form"
+			"form": "Contact form",
+			"profilePicture": "Profile picture"
 		},
 		"socials": {
 			"title": "Socials",

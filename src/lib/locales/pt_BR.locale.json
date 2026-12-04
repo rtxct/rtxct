@@ -142,7 +142,8 @@
 		"aria": {
 			"section": "Contato",
 			"socials": "Redes sociais e contato direto",
-			"form": "Formulário de contato"
+			"form": "Formulário de contato",
+			"profilePicture": "Foto de perfil"
 		},
 		"socials": {
 			"title": "Redes Sociais",
