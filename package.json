@@ -36,6 +36,8 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
-		"bootstrap": "^5.3.9"
+		"@videojs/html": "10.8.0",
+		"bootstrap": "^5.3.9",
+		"nodemailer": "^10.6.3"
 	}
 }
